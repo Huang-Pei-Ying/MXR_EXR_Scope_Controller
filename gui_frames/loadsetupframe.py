@@ -2,53 +2,62 @@ import tkinter as tk
 from tkinter import ttk
 import utils
 
-class LoadSetupLabelFrame(tk.LabelFrame):
-    def __init__(self, master, root, settings, mxr, colors, button_width, entry_width):
-        super().__init__(master, text= 'Load Setup File', background= colors['labelframe'][0], fg= colors['labelframe'][1], font= ('Candara', 10, 'bold'),)
+class LoadSetupLabelFrame(ttk.LabelFrame):
+    def __init__(self, master, root, settings, mxr, button_width, entry_width):
+        super().__init__(master, text= 'Load Setup File', style= 'Panel.TLabelframe',)
 
         self.root = root
 
-        self.frame_load_setup_1= tk.Frame(master= self, background= colors['labelframe'][0])
-        self.frame_load_setup_2= tk.Frame(master= self, background= colors['labelframe'][0])
-        self.frame_load_setup_3= tk.Frame(master= self, background= colors['labelframe'][0])
-        self.frame_load_setup_4= tk.Frame(master= self, background= colors['labelframe'][0])
+        self.frame_load_setup_1= tk.Frame(master= self, background= "#002329")
+        self.frame_load_setup_2= tk.Frame(master= self, background= "#002329")
+        self.frame_load_setup_3= tk.Frame(master= self, background= "#002329")
+        self.frame_load_setup_4= tk.Frame(master= self, background= "#002329")
 
         self.intvar_load_setup_call_file_type= tk.IntVar()
         self.radiobutton_load_setup_user_defined= ttk.Radiobutton(
-            master= self.frame_load_setup_1, text= 'User-defined', value= 0, variable= self.intvar_load_setup_call_file_type, style= 'radiobutton_3.TRadiobutton', )
+            master= self.frame_load_setup_1, text= 'User-defined', value= 0, variable= self.intvar_load_setup_call_file_type, 
+            style= 'DarkPink.TRadiobutton', )
         self.radiobutton_load_setup_standard= ttk.Radiobutton(
-            master= self.frame_load_setup_1, text= 'Standard', value= 1, variable= self.intvar_load_setup_call_file_type, style= 'radiobutton_3.TRadiobutton',)
+            master= self.frame_load_setup_1, text= 'Standard', value= 1, variable= self.intvar_load_setup_call_file_type, 
+            style= 'DarkPink.TRadiobutton',)
 
         self.intvar_load_setup_loadlocation= tk.IntVar()
         self.radiobutton_load_setup_location_scope= ttk.Radiobutton(
-            master= self.frame_load_setup_1, text= 'Scope Desktop', value= 0, variable= self.intvar_load_setup_loadlocation, style= 'radiobutton_2.TRadiobutton')
+            master= self.frame_load_setup_1, text= 'Scope Desktop', value= 0, variable= self.intvar_load_setup_loadlocation, 
+            style= 'Pink.TRadiobutton')
         self.radiobutton_load_setup_location_server= ttk.Radiobutton(
-            master= self.frame_load_setup_1, text= 'Server', value= 1, variable= self.intvar_load_setup_loadlocation, style= 'radiobutton_2.TRadiobutton')
+            master= self.frame_load_setup_1, text= 'Server', value= 1, variable= self.intvar_load_setup_loadlocation, 
+            style= 'Pink.TRadiobutton')
         self.strvar_load_setup_location_server= tk.StringVar()
         self.combobox_load_setup_location_server= ttk.Combobox(
-            master= self.frame_load_setup_1, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_load_setup_location_server, style= 'TCombobox', justify= 'center')
+            master= self.frame_load_setup_1, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_load_setup_location_server, 
+            style= 'TCombobox', justify= 'center')
 
-        self.label_load_setup_user_defined_folder= tk.Label(
-            master= self.frame_load_setup_2, text= 'Folder', background= colors['label'][0], fg= colors['label'][1], font= ('Candara', 11,),
+        self.label_load_setup_user_defined_folder= ttk.Label(
+            master= self.frame_load_setup_2, text= 'Folder', 
+            style= 'Panel.TLabel',
             ) 
         self.strvar_load_setup_user_defined_folder= tk.StringVar()
         self.entry_load_setup_user_defined_folder= ttk.Entry(
-            master= self.frame_load_setup_2, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_load_setup_user_defined_folder)
+            master= self.frame_load_setup_2, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_load_setup_user_defined_folder, 
+            style= 'TEntry')
         self.button_load_setup_user_defined_browse= ttk.Button(
             master= self.frame_load_setup_2, text= 'Browse', width= button_width,  padding= 1,
-            style= 'normal_height.TButton',
+            style= 'HeightOne.TButton',
             command= lambda: utils.browse_folder(entry_var= self.strvar_load_setup_user_defined_folder, target_entry= self.entry_load_setup_user_defined_folder)
             )
 
-        self.label_load_setup_user_defined_filename= tk.Label(
-            master= self.frame_load_setup_2, text= 'File Name', background= colors['label'][0], fg= colors['label'][1], font= ('Candara', 11,),
+        self.label_load_setup_user_defined_filename= ttk.Label(
+            master= self.frame_load_setup_2, text= 'File Name', 
+            style= 'Panel.TLabel',
             ) 
         self.strvar_load_setup_user_defined_filename= tk.StringVar()
         self.entry_load_setup_user_defined_filename= ttk.Entry(
-            master= self.frame_load_setup_2, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_load_setup_user_defined_filename)
+            master= self.frame_load_setup_2, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_load_setup_user_defined_filename, 
+            style= 'TEntry')
         self.button_load_setup_user_defined_load= ttk.Button(
             master= self.frame_load_setup_2, text= 'Load', width= button_width,  padding= 1,
-            style= 'normal_height.TButton',
+            style= 'HeightOne.TButton',
             command= lambda: mxr.load_setup(
                 root= self.root, 
                 user_choice= self.intvar_load_setup_call_file_type.get(), 
@@ -65,29 +74,32 @@ class LoadSetupLabelFrame(tk.LabelFrame):
 
         self.boolvar_modify_label= tk.BooleanVar()
         self.checkbutton_modify_label= ttk.Checkbutton(
-            master= self.frame_load_setup_3, text= 'Label', variable= self.boolvar_modify_label, style= 'checkbutton_1.TCheckbutton')
+            master= self.frame_load_setup_3, text= 'Label', variable= self.boolvar_modify_label, style= 'Yellow.TCheckbutton')
         self.boolvar_modify_timebase= tk.BooleanVar()
         self.checkbutton_modify_timebase= ttk.Checkbutton(
-            master= self.frame_load_setup_3, text= 'Time', variable= self.boolvar_modify_timebase, style= 'checkbutton_1.TCheckbutton')
+            master= self.frame_load_setup_3, text= 'Time', variable= self.boolvar_modify_timebase, style= 'Yellow.TCheckbutton')
         self.boolvar_modify_voltage= tk.BooleanVar()
         self.checkbutton_modify_voltage= ttk.Checkbutton(
-            master= self.frame_load_setup_3, text= 'Voltage', variable= self.boolvar_modify_voltage, style= 'checkbutton_1.TCheckbutton')
+            master= self.frame_load_setup_3, text= 'Voltage', variable= self.boolvar_modify_voltage, style= 'Yellow.TCheckbutton')
         
         self.strvar_load_setup_standard_interface= tk.StringVar()
         self.combobox_load_setup_standard_interface= ttk.Combobox(
-            master= self.frame_load_setup_4, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_load_setup_standard_interface, style= 'TCombobox', justify= 'center', )
+            master= self.frame_load_setup_4, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_load_setup_standard_interface, 
+            style= 'TCombobox', justify= 'center', )
         
         self.strvar_load_setup_standard_subfolder= tk.StringVar()
         self.combobox_load_setup_standard_subfolder= ttk.Combobox(
-            master= self.frame_load_setup_4, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_load_setup_standard_subfolder, style= 'TCombobox', justify= 'center')
+            master= self.frame_load_setup_4, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_load_setup_standard_subfolder, 
+            style= 'TCombobox', justify= 'center')
 
         self.strvar_load_setup_standard_files= tk.StringVar()
         self.combobox_load_setup_standard_files= ttk.Combobox(
-            master= self.frame_load_setup_4, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_load_setup_standard_files, style= 'TCombobox', justify= 'center')
+            master= self.frame_load_setup_4, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_load_setup_standard_files, 
+            style= 'TCombobox', justify= 'center')
 
         self.button_load_setup_standard_load= ttk.Button(
             master= self.frame_load_setup_4, text= 'Load', width= button_width,  padding= 1,
-            style= 'normal_height.TButton',
+            style= 'HeightOne.TButton',
             command= lambda: mxr.load_setup(
                 root= self.root, 
                 user_choice= self.intvar_load_setup_call_file_type.get(), 

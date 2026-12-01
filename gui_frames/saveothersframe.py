@@ -2,18 +2,18 @@ import tkinter as tk
 from tkinter import ttk
 import utils
 
-class SaveOthersLabelFrame(tk.LabelFrame):
-    def __init__(self, master, settings, mxr, colors, button_width, entry_width):
-        super().__init__(master, text= 'Save Others - in Scope', background= colors['labelframe'][0], fg= colors['labelframe'][1], font= ('Candara', 10, 'bold'),)
+class SaveOthersLabelFrame(ttk.LabelFrame):
+    def __init__(self, master, settings, mxr, button_width, entry_width):
+        super().__init__(master, text= 'Save Others - in Scope', style= "Panel.TLabelframe",)
 
-        self.frame_save_others_top= tk.Frame(master= self, background= colors['labelframe'][0])
-        self.frame_save_others_base= tk.Frame(master= self, background= colors['labelframe'][0])
+        self.frame_save_others_top= tk.Frame(master= self, background= "#002329")
+        self.frame_save_others_base= tk.Frame(master= self, background= "#002329")
         
         self.intvar_save_others_savelocation= tk.IntVar()
         self.radiobutton_save_others_scopedesktop= ttk.Radiobutton(
-            master= self.frame_save_others_top, text= 'Scope Desktop', value= 0, variable= self.intvar_save_others_savelocation, style= 'radiobutton_2.TRadiobutton')
+            master= self.frame_save_others_top, text= 'Scope Desktop', value= 0, variable= self.intvar_save_others_savelocation, style= 'Pink.TRadiobutton')
         self.radiobutton_save_others_server= ttk.Radiobutton(
-            master= self.frame_save_others_top, text= 'Server', value= 1, variable= self.intvar_save_others_savelocation, style= 'radiobutton_2.TRadiobutton')
+            master= self.frame_save_others_top, text= 'Server', value= 1, variable= self.intvar_save_others_savelocation, style= 'Pink.TRadiobutton')
         
         self.strvar_save_others_server_segment= tk.StringVar()
         self.combobox_save_others_server_segment= ttk.Combobox(
@@ -21,12 +21,12 @@ class SaveOthersLabelFrame(tk.LabelFrame):
         
         self.intvar_save_others_filetype= tk.IntVar()
         self.radiobutton_save_others_wfmfile= ttk.Radiobutton(
-            master= self.frame_save_others_top, text= 'Waveform File', value= 0, variable= self.intvar_save_others_filetype, style= 'radiobutton_3.TRadiobutton')
+            master= self.frame_save_others_top, text= 'Waveform File', value= 0, variable= self.intvar_save_others_filetype, style= 'DarkPink.TRadiobutton')
         self.radiobutton_save_others_setupfile= ttk.Radiobutton(
-            master= self.frame_save_others_top, text= 'Setup File', value= 1, variable= self.intvar_save_others_filetype, style= 'radiobutton_3.TRadiobutton')
+            master= self.frame_save_others_top, text= 'Setup File', value= 1, variable= self.intvar_save_others_filetype, style= 'DarkPink.TRadiobutton')
 
-        self.label_save_others_scopefolder= tk.Label(
-            master= self.frame_save_others_base, text= 'Folder', background= colors['label'][0], fg= colors['label'][1], font= ('Candara', 11,),
+        self.label_save_others_scopefolder= ttk.Label(
+            master= self.frame_save_others_base, text= 'Folder', style= "Panel.TLabel",
             ) 
         self.strvar_save_others_scopefolder= tk.StringVar()
         self.entry_save_others_scopefolder= ttk.Entry(
@@ -37,8 +37,8 @@ class SaveOthersLabelFrame(tk.LabelFrame):
             command= lambda: utils.browse_folder(entry_var= self.strvar_save_others_scopefolder, target_entry= self.entry_save_others_scopefolder)
             )
 
-        self.label_save_others_channel= tk.Label(
-            master= self.frame_save_others_base, text= 'Channel', background= colors['label'][0], fg= colors['label'][1], font= ('Candara', 11,),
+        self.label_save_others_channel= ttk.Label(
+            master= self.frame_save_others_base, text= 'Channel', style= "Panel.TLabel",
             ) 
         self.strvar_save_others_channel= tk.StringVar()
         self.combobox_save_others_channel= ttk.Combobox(
@@ -46,8 +46,8 @@ class SaveOthersLabelFrame(tk.LabelFrame):
             values= ['1', '2', '3', '4']
             )
 
-        self.label_save_others_filename= tk.Label(
-            master= self.frame_save_others_base, text= 'File Name', background= colors['label'][0], fg= colors['label'][1], font= ('Candara', 11,),
+        self.label_save_others_filename= ttk.Label(
+            master= self.frame_save_others_base, text= 'File Name', style= "Panel.TLabel",
             ) 
         self.strvar_save_others_filename= tk.StringVar()
         self.entry_save_others_filename= ttk.Entry(

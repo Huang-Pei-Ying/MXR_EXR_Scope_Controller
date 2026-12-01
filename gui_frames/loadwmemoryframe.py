@@ -2,53 +2,62 @@ import tkinter as tk
 from tkinter import ttk
 import utils
 
-class LoadWmemoryLabelFrame(tk.LabelFrame):
-    def __init__(self, master, settings, mxr, colors, button_width, entry_width):
-        super().__init__(master, text= 'Load Wmemory', background= colors['labelframe'][0], fg= colors['labelframe'][1], font= ('Candara', 10, 'bold'),)
+class LoadWmemoryLabelFrame(ttk.LabelFrame):
+    def __init__(self, master, settings, mxr, button_width, entry_width):
+        super().__init__(master, text= 'Load Wmemory', style= 'Panel.TLabelframe',)
 
-        self.frame_load_waveform_top= tk.Frame(master= self, background= colors['labelframe'][0])
-        self.frame_load_waveform_base= tk.Frame(master= self, background= colors['labelframe'][0])
+        self.frame_load_waveform_top= tk.Frame(master= self, background= "#002329")
+        self.frame_load_waveform_base= tk.Frame(master= self, background= "#002329")
 
         self.intvar_load_waveform_savelocation= tk.IntVar()
         self.radiobutton_load_waveform_scopedesktop= ttk.Radiobutton(
-            master= self.frame_load_waveform_top, text= 'Scope Desktop', value= 0, variable= self.intvar_load_waveform_savelocation, style= 'radiobutton_2.TRadiobutton')
+            master= self.frame_load_waveform_top, text= 'Scope Desktop', value= 0, variable= self.intvar_load_waveform_savelocation, 
+            style= 'Pink.TRadiobutton')
         self.radiobutton_load_waveform_server= ttk.Radiobutton(
-            master= self.frame_load_waveform_top, text= 'Server', value= 1, variable= self.intvar_load_waveform_savelocation, style= 'radiobutton_2.TRadiobutton')
+            master= self.frame_load_waveform_top, text= 'Server', value= 1, variable= self.intvar_load_waveform_savelocation, 
+            style= 'Pink.TRadiobutton')
         
         self.strvar_load_waveform_server_segment= tk.StringVar()
         self.combobox_load_waveform_server_segment= ttk.Combobox(
-            master= self.frame_load_waveform_top, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_load_waveform_server_segment, style= 'TCombobox', justify= 'center')
+            master= self.frame_load_waveform_top, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_load_waveform_server_segment, 
+            style= 'TCombobox', justify= 'center')
 
-        self.label_load_waveform_scopefolder= tk.Label(
-            master= self.frame_load_waveform_base, text= 'Folder', background= colors['label'][0], fg= colors['label'][1], font= ('Candara', 11,),
+        self.label_load_waveform_scopefolder= ttk.Label(
+            master= self.frame_load_waveform_base, text= 'Folder', 
+            style= 'Panel.TLabel',
             ) 
         self.strvar_load_waveform_scopefolder= tk.StringVar()
         self.entry_load_waveform_scopefolder= ttk.Entry(
-            master= self.frame_load_waveform_base, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_load_waveform_scopefolder)
+            master= self.frame_load_waveform_base, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_load_waveform_scopefolder, 
+            style= 'TEntry')
         self.button_load_waveform_browse_scopefolder= ttk.Button(
             master= self.frame_load_waveform_base, text= 'Browse', width= button_width,  padding= 1,
-            style= 'normal_height.TButton',
+            style= 'HeightOne.TButton',
             command= lambda: utils.browse_folder(entry_var= self.strvar_load_waveform_scopefolder, target_entry= self.entry_load_waveform_scopefolder)
             )
 
-        self.label_load_waveform_wmemory= tk.Label(
-            master= self.frame_load_waveform_base, text= 'Wmemory', background= colors['label'][0], fg= colors['label'][1], font= ('Candara', 11,),
+        self.label_load_waveform_wmemory= ttk.Label(
+            master= self.frame_load_waveform_base, text= 'Wmemory', 
+            style= 'Panel.TLabel',
             ) 
         self.strvar_load_waveform_wmemory= tk.StringVar()
         self.combobox_load_waveform_wmemory= ttk.Combobox(
-            master= self.frame_load_waveform_base, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_load_waveform_wmemory, style= 'TCombobox', justify= 'center', 
+            master= self.frame_load_waveform_base, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_load_waveform_wmemory, 
+            style= 'TCombobox', justify= 'center', 
             values= ['1', '2', '3', '4']
             )
 
-        self.label_load_waveform_filename= tk.Label(
-            master= self.frame_load_waveform_base, text= 'File Name', background= colors['label'][0], fg= colors['label'][1], font= ('Candara', 11,),
+        self.label_load_waveform_filename= ttk.Label(
+            master= self.frame_load_waveform_base, text= 'File Name', 
+            style= 'Panel.TLabel',
             ) 
         self.strvar_load_waveform_filename= tk.StringVar()
         self.entry_load_waveform_filename= ttk.Entry(
-            master= self.frame_load_waveform_base, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_load_waveform_filename)
+            master= self.frame_load_waveform_base, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_load_waveform_filename, 
+            style= 'TEntry')
         self.button_load_waveform_filename_load= ttk.Button(
             master= self.frame_load_waveform_base, text= 'Load', width= button_width,  padding= 1,
-            style= 'normal_height.TButton',
+            style= 'HeightOne.TButton',
             command= lambda: mxr.load_wmemory(
                 location_choice= self.intvar_load_waveform_savelocation.get(), 
                 server_code= self.strvar_load_waveform_server_segment.get(), 
@@ -58,7 +67,7 @@ class LoadWmemoryLabelFrame(tk.LabelFrame):
             ))
         self.button_load_waveform_filename_clear= ttk.Button(
             master= self.frame_load_waveform_base, text= 'Clear', width= button_width,  padding= 1,
-            style= 'normal_height.TButton',
+            style= 'HeightOne.TButton',
             command= lambda: mxr.clear_wmemory(channel= self.strvar_load_waveform_wmemory.get())
             )
         ################################################

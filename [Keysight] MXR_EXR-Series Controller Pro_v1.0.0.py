@@ -155,7 +155,7 @@ def main_window(scope_ip):
     def close_window():
         if messagebox.askyesno('Message', 'Exit?'):
             settings.save()
-            window.destroy()
+            # window.destroy()
             sys.exit()
 
     class ToolTip:
@@ -192,292 +192,472 @@ def main_window(scope_ip):
 
     # 整個程式只讀取一次 INI
     settings = Settings(f"{os.path.join(os.path.dirname(__file__), 'InitConfig_setup_new.ini')}")
-
-    # Get physical resolution (prefer EnumDisplaySettings)
-    if sys.platform == "win32":
-        phys_w, phys_h = get_primary_physical_resolution_enumdisplay()
-    else:
-        # non-windows: fallback to tkinter reported screen size later
-        phys_w, phys_h = None, None
-    print("physical resolution (fallback) ->", phys_w, phys_h)
-
-
-    window = tk.Tk()
-    window.title(window_name)
-
-    # If physical resolution not available (non-windows), use Tk reported screen
-    # 取得螢幕解析度（像素）
-    tk_screen_w = window.winfo_screenwidth()
-    tk_screen_h = window.winfo_screenheight()
-    print("Tk reported screen ->", tk_screen_w, tk_screen_h)
-
-    if not phys_w or not phys_h:
-        screen_w, screen_h = tk_screen_w, tk_screen_h
-    else:
-        screen_w, screen_h = phys_w, phys_h
-
-    # pick reference by aspect and compute scale (resolution-primary)
-    ref_w, ref_h = pick_reference_by_aspect(screen_w, screen_h)
-    res_scale = min(screen_w / ref_w, screen_h / ref_h)
-    if res_scale <= 0:
-        res_scale = 1.0
-
-    print("selected ref:", (ref_w, ref_h), "res_scale:", round(res_scale, 3))
-
-    
-    # 設定style ========================================================================================================================================================================
-    style = ttk.Style(window)
-    # style.theme_use('alt')
-
-    # 顏色表 (name -> (bg, fg, select))
-    colors = {
-        'window': ('#084F6A', '#000000', '#000000'), 
-        'labelframe': ("#011E25", '#9DB5B2', '#000000'), 
-        'label': ('#011E25', '#DAF0EE', '#000000'), 
-        'button': ('#8CC6D0', '#0B3041', '#000000'), 
-        'special_button': ('#61CBF4', '#FFFFFF', '#000000'), 
-        'entry': ('#EAF4F6', '#0B3041', '#000000'), 
-        'combobox': ('#F2F2F2', '#0B3041', '#000000'), 
-        'radiobutton_1': ('#011E25', '#F6C6AD', '#8CC6D0'),  # 淺橘
-        'radiobutton_2': ('#011E25', '#F2CFEE', '#8CC6D0'),  # 淺粉
-        'radiobutton_3': ('#011E25', '#E59EDD', '#8CC6D0'),  # 桃紅
-        'checkbutton_1': ('#011E25', '#FFFFB3', '#EAF4F6'),  # 黃
-        'checkbutton_2': ('#011E25', '#83CBEB', '#EAF4F6')   # 藍
-    }
-
-    base_font_size= 10
-    
-    # 設定label style
-    label_style= {
-        'calibri_bold': ('Calibri', 'bold'), 
-        'calibri_normal': ('Candara', 'normal'), 
-        'candara_bold': ('Calibri', 'bold'), 
-        'candara_normal': ('Candara', 'normal'), 
-    }
-    for name, (font_name, weight) in label_style.items():
-        ui_label_font= font.Font(root= window, family= font_name, size= max(8, int(round(base_font_size * res_scale))), weight= weight)
-        style_name = f"label_{name}.TLabel"
-        # configure the style; some themes ignore background for TLabel
-        style.configure(style_name, background= colors['label'][0], foreground= colors['label'][1], font= ui_label_font, padding= 1)
-
-    # 設定button style
-    ui_button_font= font.Font(root= window, family= f'Calibri', size= max(8, int(round(base_font_size * res_scale))))
-    style.configure('normal_height.TButton', background= colors['button'][0], foreground= colors['button'][1], font= ui_button_font, padding= 1)
-    style.map('normal_height.TButton', background=[('active',colors['button'][0])])
-    style.configure('double_height.TButton', background= colors['button'][0], foreground= colors['button'][1], font= ui_button_font, padding= 2)
-    style.configure('special.TButton', background= colors['special_button'][0], foreground= colors['special_button'][1], font= ui_button_font, padding= 2)
-
-    # 設定entry style
-    ui_entry_font= font.Font(root= window, family= f'Calibri', size= max(10, int(round((base_font_size-1) * res_scale))))
-    style.configure('TEntry', background= colors['entry'][0], foreground= colors['entry'][1], font= ui_entry_font, padding= 1)
-
-    # 設定combobox style
-    ui_combobox_font= font.Font(root= window, family= f'Calibri', size= max(10, int(round((base_font_size-1) * res_scale))))
-    style.configure('TCombobox', background= colors['combobox'][0], foreground= colors['combobox'][1], font= ui_combobox_font, padding= 1)
-
-    # 設定radiobutton style
-    ui_radiobutton_font= font.Font(root= window, family= f'Calibri', size= max(8, int(round(base_font_size * res_scale))))
-    for i in range(1, 4):
-        style.configure(f'radiobutton_{i}.TRadiobutton', background= colors[f'radiobutton_{i}'][0], foreground= colors[f'radiobutton_{i}'][1], font= ui_radiobutton_font, padding= 1)
-
-    # 設定checkbutton style
-    ui_checkbutton_font= font.Font(root= window, family= f'Calibri', size= max(8, int(round(base_font_size * res_scale))))
-    for i in range(1, 3):
-        style.configure(f'checkbutton_{i}.TCheckbutton', background= colors[f'checkbutton_{i}'][0], foreground= colors[f'checkbutton_{i}'][1], font= ui_checkbutton_font, padding= 1)
-
-
-    # 設定按鈕大小, 初始按鈕尺寸以 dpi_scale 調整（width/height 為字元/行數）
-    def set_button_size(base_btn_w, base_btn_h):
-        btn_w = max(4, int(round(base_btn_w * res_scale)))
-        btn_h = max(1, int(round(base_btn_h * res_scale)))
-
-        return btn_w, btn_h
-    
-    def set_entry_width(base_entry_width):
-        entry_w = max(10, int(round(base_entry_width * res_scale)))
-        return entry_w
-    
-    # =============================================================================================================================================================================
-
-    # initial window size (occupy a ratio of monitor)
-    win_w = int(screen_w * 0.9)
-    win_h = int(screen_h * 0.7)
-    window.geometry(f"{win_w}x{win_h}")
-    window.minsize(360, 240)
-
-    # # window.geometry('1500x760+2+2')
-    window.geometry('+2+2')
-    window.configure(bg= colors['window'][0])
-    # window.resizable(True, True)
-
-    window.rowconfigure(0 , weight= 1, uniform= 'row')
-    window.columnconfigure(0 , weight= 2, uniform= 'col')
-    window.columnconfigure(1 , weight= 5, uniform= 'col')
-
-    frame_left= tk.Frame(master= window, background= colors['window'][0])
-    frame_right= tk.Frame(master= window, background= colors['window'][0])
-
-    frame_left.grid(row= 0, column= 0, padx= 2, pady= 2, sticky= 'nesw')
-    frame_right.grid(row= 0, column= 1, padx= 2, pady= 2, sticky= 'nesw')
-
-    # Left Area  ==============================================================================================================================================
-    
-    # Scale/Offset/Trigger  ===================================================================================================================================
-    entry_width_scale_area= set_entry_width(base_entry_width= 20)
-    button_width_scale_area, button_height_scale_area= set_button_size(base_btn_w= 20, base_btn_h= 1)
-
-    scale_frame = ScaleLabelFrame(master= frame_left, settings= settings, mxr= mxr, colors= colors, button_width= button_width_scale_area, entry_width= entry_width_scale_area)
-    threshold_frame = ThresholdLabelFrame(master= frame_left, settings= settings, mxr= mxr, colors= colors, button_width= button_width_scale_area, entry_width= entry_width_scale_area)
-    channel_frame = ChannelLabelFrame(master= frame_left, root= window, settings= settings, mxr= mxr, colors= colors, button_width= button_width_scale_area, entry_width= entry_width_scale_area)
-    control_frame = ControlLabelFrame(master= frame_left, settings= settings, mxr= mxr, colors= colors, button_width= button_width_scale_area, entry_width= entry_width_scale_area)
-    acquisition_frame = AcquisitionLabelFrame(master= frame_left, settings= settings, mxr= mxr, colors= colors, button_width= button_width_scale_area, entry_width= entry_width_scale_area)
-
-    # Right Area  ==============================================================================================================================================
-    frame_right_top= tk.Frame(master= frame_right, background= colors['window'][0])
-    frame_right_bottom_left= tk.Frame(master= frame_right, background= colors['window'][0])
-    frame_right_bottom_right= tk.Frame(master= frame_right, background= colors['window'][0])
-
-    measurement_frame= MeasurementLabelFrame(master= frame_right_top, settings= settings, mxr= mxr, colors= colors, button_width= button_width_scale_area, entry_width= entry_width_scale_area)
-    marker_frame= MarkerLabelFrame(master= frame_right_bottom_left, settings= settings, mxr= mxr, colors= colors, button_width= button_width_scale_area, entry_width= entry_width_scale_area)
-    labelname_frame= LabelNameLabelFrame(master= frame_right_bottom_left, settings= settings, mxr= mxr, colors= colors, button_width= button_width_scale_area, entry_width= entry_width_scale_area)
-    saveimage_frame= SaveImageLabelFrame(master= frame_right_bottom_left, settings= settings, mxr= mxr, colors= colors, button_width= button_width_scale_area, entry_width= entry_width_scale_area)
-    saveothers_frame= SaveOthersLabelFrame(master= frame_right_bottom_right, settings= settings, mxr= mxr, colors= colors, button_width= button_width_scale_area, entry_width= entry_width_scale_area)
-    loadwmemory_frame= LoadWmemoryLabelFrame(master= frame_right_bottom_right, settings= settings, mxr= mxr, colors= colors, button_width= button_width_scale_area, entry_width= entry_width_scale_area)
-    loadsetup_frame= LoadSetupLabelFrame(master= frame_right_bottom_right, root= window, settings= settings, mxr= mxr, colors= colors, button_width= button_width_scale_area, entry_width= entry_width_scale_area)
-
-    ################################################
-    # Weight  ==============================================================================================================================================
-    frame_left.rowconfigure(0, weight= 4, uniform= 'row')  # scale/offset/trigger
-    frame_left.rowconfigure(1, weight= 4, uniform= 'row')  # threshold
-    frame_left.rowconfigure(2, weight= 2, uniform= 'row')  # channel
-    frame_left.rowconfigure(3, weight= 2, uniform= 'row')  # control
-    frame_left.rowconfigure(4, weight= 2, uniform= 'row')  # acquisition
-
-    frame_left.columnconfigure(0, weight= 1, uniform= 'col')
-
-    frame_right.rowconfigure(0, weight= 2, uniform= 'row')  # right top
-    frame_right.rowconfigure(1, weight= 3, uniform= 'row')  # right bottom
-
-    frame_right.columnconfigure(0, weight= 1, uniform= 'col')  # right bottom left
-    frame_right.columnconfigure(1, weight= 1, uniform= 'col')  # right bottom right
-
-    frame_right_top.rowconfigure(0, weight= 1, uniform= 'row')  # measurement
-    frame_right_top.columnconfigure(0, weight= 1, uniform= 'col')
-
-    frame_right_bottom_left.rowconfigure(0, weight= 2, uniform= 'row')  # marker
-    frame_right_bottom_left.rowconfigure(1, weight= 2, uniform= 'row')  # label/bookmark
-    frame_right_bottom_left.rowconfigure(2, weight= 1, uniform= 'row')  # save image
-    frame_right_bottom_left.columnconfigure(0, weight= 1, uniform= 'col')
-
-    frame_right_bottom_right.rowconfigure(0, weight= 2, uniform= 'row')  # save others
-    frame_right_bottom_right.rowconfigure(1, weight= 2, uniform= 'row')  # load waveform
-    frame_right_bottom_right.rowconfigure(2, weight= 3, uniform= 'row')  # load setup
-    frame_right_bottom_right.columnconfigure(0, weight= 1, uniform= 'col')
-    ###########################
-    
-    # Grid  ==============================================================================================================================================
-    scale_frame.grid(row= 0, column= 0, padx= 2, pady= 2, sticky= 'nesw')
-    threshold_frame.grid(row= 1, column= 0, padx= 2, pady= 2, sticky= 'nesw')
-    channel_frame.grid(row= 2, column= 0, padx= 2, pady= 2, sticky= 'nesw')
-    control_frame.grid(row= 3, column= 0, padx= 2, pady= 2, sticky= 'nesw')
-    acquisition_frame.grid(row= 4, column= 0, padx= 2, pady= 2, sticky= 'nesw')
-
-    frame_right_top.grid(row= 0, column= 0, padx= 2, pady= 2, columnspan= 2, sticky= 'nesw')
-    frame_right_bottom_left.grid(row= 1, column= 0, padx= 2, pady= 2, sticky= 'nesw')
-    frame_right_bottom_right.grid(row= 1, column= 1, padx= 2, pady= 2, sticky= 'nesw')
-
-    measurement_frame.grid(row= 0, column= 0, padx= 2, pady= 2, sticky= 'nesw')
-    
-    marker_frame.grid(row= 0, column= 0, padx= 2, pady= 2, sticky= 'nesw')
-    labelname_frame.grid(row= 1, column= 0, padx= 2, pady= 2, sticky= 'nesw')
-    saveimage_frame.grid(row= 2, column= 0, padx= 2, pady= 2, sticky= 'nesw')
-    
-    saveothers_frame.grid(row= 0, column= 0, padx= 2, pady= 2, sticky= 'nesw')
-    loadwmemory_frame.grid(row= 1, column= 0, padx= 2, pady= 2, sticky= 'nesw')
-    loadsetup_frame.grid(row= 2, column= 0, padx= 2, pady= 2, sticky= 'nesw')
-    ###########################
-
-
-
-
-
-
-    # ToolTip(combobox_voltage_scale, '可用滑鼠滾輪選擇\n新增選項: 輸入後按Enter\n刪除選項: 選擇後按Delete')
-    # ToolTip(combobox_voltage_offset, '可用滑鼠滾輪選擇\n新增選項: 輸入後按Enter\n刪除選項: 選擇後按Delete')
-    # ToolTip(combobox_trigger_level, '可用滑鼠滾輪選擇\n新增選項: 輸入後按Enter\n刪除選項: 選擇後按Delete')
-    # ToolTip(button_waveform_intensity, '可用滑鼠滾輪調整數字大小')
-    # ToolTip(combobox_start_risefall, '嗚啦!')
-    # ToolTip(combobox_start_N, '呀哈!')
-    # ToolTip(combobox_stop_risefall, '噗嚕!')
-    # ToolTip(combobox_general_percent_top, '可用滑鼠滾輪選擇\n新增選項: 輸入後按Enter\n刪除選項: 選擇後按Delete')
-    # ToolTip(combobox_general_percent_middle, '可用滑鼠滾輪選擇\n新增選項: 輸入後按Enter\n刪除選項: 選擇後按Delete')
-    # ToolTip(combobox_general_percent_base, '可用滑鼠滾輪選擇\n新增選項: 輸入後按Enter\n刪除選項: 選擇後按Delete')
-    # ToolTip(combobox_general_value_top, '可用滑鼠滾輪選擇\n新增選項: 輸入後按Enter\n刪除選項: 選擇後按Delete')
-    # ToolTip(combobox_general_value_middle, '可用滑鼠滾輪選擇\n新增選項: 輸入後按Enter\n刪除選項: 選擇後按Delete')
-    # ToolTip(combobox_general_value_base, '可用滑鼠滾輪選擇\n新增選項: 輸入後按Enter\n刪除選項: 選擇後按Delete')
-    # ToolTip(combobox_risefall_percent_top, '可用滑鼠滾輪選擇\n新增選項: 輸入後按Enter\n刪除選項: 選擇後按Delete')
-    # ToolTip(combobox_risefall_percent_base, '可用滑鼠滾輪選擇\n新增選項: 輸入後按Enter\n刪除選項: 選擇後按Delete')
-    # ToolTip(combobox_risefall_value_top, '可用滑鼠滾輪選擇\n新增選項: 輸入後按Enter\n刪除選項: 選擇後按Delete')
-    # ToolTip(combobox_risefall_value_base, '可用滑鼠滾輪選擇\n新增選項: 輸入後按Enter\n刪除選項: 選擇後按Delete')
-    # ToolTip(entry_label_4, '133 221 333 123 111')
-    # ToolTip(entry_label_6, '電倉鼠!')
-    # ToolTip(button_autoscale, '好的不得了')
-    # ToolTip(button_clear_display, '嗚嚕嗚啦')
-    # ToolTip(button_default, '6666')
-    # ToolTip(checkbutton_marker_2, '防塵套不要亂丟')
-    # ToolTip(checkbutton_marker_9, '花椒串')
-    # ToolTip(combobox_channel_single, '累')
-    # ToolTip(combobox_channel_delta_start, '隨波逐流的')
-    # ToolTip(combobox_channel_delta_stop, '人生')
-    # # ToolTip(e_image_folder, '自己打字，按按鈕會幫你新增資料夾')
-    # ToolTip(entry_image, '嗚哩哩')
-    # ToolTip(entry_image_pc_folder, '可以直接存電腦啦~')
-    # ToolTip(entry_wmemory_folder, '自己打字，按按鈕會幫你新增資料夾')
-    # ToolTip(entry_other_file, 'Channel要選對欸')
-    # ToolTip(entry_wmemory_pc_folder, '示波器有沒有先存檔ㄏㄚˋ')
-    # ToolTip(entry_wmemory_2, '呀哈呀哈')
-    # ToolTip(entry_wmemory_4, '噗嚕!')
-
-    # ToolTip(text_result_mean_3, '取小數點後三位')
-    # ToolTip(text_result_minmax_7, '無條件捨去')
-    # ToolTip(text_result_minmax_9, '芭樂綠茶')
-    # ToolTip(text_result_mean_12, '多多檢查')
-    
-
-    # button_load_setup_standard_load = ttk.Button(
-    #     master= frame_load_setup_4, text= 'Load', width= button_width_scale_area,  padding= 1, 
-    #     # command= lambda: mxr.load_setup(
-    #     #     folder= strvar_wmemory_folder.get(), 
-    #     #     setup_name= strvar_setup.get(), 
-    #     #     scope_segment= segment_list[0],
-    #     # # time_scale= str_time_scale.get(), time_position= str_time_offset.get(), 
-    #     #     choose_type= intvar_label_type.get(), 
-    #     #     file_path_choice = intvar_wmemory_path_choice.get(), 
-    #     # # volt_scale= str_volt_scale.get(), volt_offset= str_volt_offset.get(), 
-    #     # # trig_chan= str_trigger_chan.get(), trig_level= str_trigger_level.get(),
-    #     #     g_top= combobox_general_value_top.get(), g_middle= combobox_general_value_middle.get(), g_base= combobox_general_value_base.get(), 
-    #     #     g_top_percent= combobox_general_percent_top.get(), g_middle_percent= combobox_general_percent_middle.get(), g_base_percent= combobox_general_percent_base.get(), 
-    #     #     rf_top= combobox_risefall_value_top.get(),  rf_base= combobox_risefall_value_base.get(), 
-    #     #     rf_top_percent= combobox_risefall_percent_top.get(), rf_base_percent= combobox_risefall_percent_base.get()
-    #     #     )
-    #     )
-    # button_load_setup_standard_load.grid(row= 0, column= 3, padx= 5, pady= 2, sticky= 'ew')
-    
-    # # cbb_setupfile_interface.config(values= setupfile_interface_list)
-    # combobox_load_setup_standard_interface.bind("<<ComboboxSelected>>", lambda e: select_load_setup_standard_interface(e, pc_segment= disk_segment))
-    # combobox_load_setup_standard_subfolder.bind("<<ComboboxSelected>>", lambda e: select_load_setup_standard_subfolder(e, pc_segment= disk_segment))
-
-    window.protocol('WM_DELETE_WINDOW', close_window)
-
-    # mxr= MXR(scope_ip= scope_ip)
-
     try:
         mxr = MXR(scope_ip= scope_ip)
     except ConnectionError as e:
-        messagebox.showerror('Error', str(e), parent= window)
+        messagebox.showerror('Error', str(e))
         close_window()
     else:
         # 連線成功後執行主程式的其他工作    
+
+        # Get physical resolution (prefer EnumDisplaySettings)
+        if sys.platform == "win32":
+            phys_w, phys_h = get_primary_physical_resolution_enumdisplay()
+        else:
+            # non-windows: fallback to tkinter reported screen size later
+            phys_w, phys_h = None, None
+        print("physical resolution (fallback) ->", phys_w, phys_h)
+
+
+        window = tk.Tk()
+        window.title(window_name)
+
+        # If physical resolution not available (non-windows), use Tk reported screen
+        # 取得螢幕解析度（像素）
+        tk_screen_w = window.winfo_screenwidth()
+        tk_screen_h = window.winfo_screenheight()
+        print("Tk reported screen ->", tk_screen_w, tk_screen_h)
+
+        if not phys_w or not phys_h:
+            screen_w, screen_h = tk_screen_w, tk_screen_h
+        else:
+            screen_w, screen_h = phys_w, phys_h
+
+        # pick reference by aspect and compute scale (resolution-primary)
+        ref_w, ref_h = pick_reference_by_aspect(screen_w, screen_h)
+        res_scale = min(screen_w / ref_w, screen_h / ref_h)
+        if res_scale <= 0:
+            res_scale = 1.0
+
+        print("selected ref:", (ref_w, ref_h), "res_scale:", round(res_scale, 3))
+
+        
+        # 設定style ========================================================================================================================================================================
+        style = ttk.Style(window)
+        style.theme_use('clam')
+
+        # 依照參考圖片設定的近似色
+        C = {
+            "window": "#075568",       # 視窗外圍
+            "panel": "#002329",        # 面板背景
+            "border": "#8CAFB1",       # 面板框線
+            "cyan": "#8CC6CF",         # 淺青色元件
+            "input": "#E8F2F3",        # Entry 背景
+            "combo": "#CDE6E9",        # Combobox 背景
+            "text": "#D9EEEE",         # 一般文字
+            "pink": "#F0B9C9",         # RadioButton 文字
+            "yellow": "#FFF6A5",       # Checkbutton 文字1
+            "light_blue": "#78C8E8",       # Checkbutton 文字2
+            "blue": "#59C6E8",         # 主按鈕
+            "blue_hover": "#43B5D9",
+            "dark_text": "#002329",
+        }
+
+        # -------------------------
+        # 自訂 Checkbutton 方框圖片
+        # 未選取：空心方框
+        # 已選取：實心青色方框，不使用勾勾或叉叉
+        # -------------------------
+        
+        # 保留圖片參照，避免 PhotoImage 被回收
+        checkbox_images = []   
+
+        def create_checkbox_style(style, style_name, color, element_name):
+            """建立無勾號的 Checkbutton：選取後方框填滿指定顏色。"""
+
+            def make_box(selected):
+                img = tk.PhotoImage(width=24, height=16)
+
+                # 空框底色
+                img.put(C['panel'], to=(0, 0, 24, 16))
+
+                # 方框外框
+                img.put(color, to=(1, 1, 15, 2))
+                img.put(color, to=(1, 14, 15, 15))
+                img.put(color, to=(1, 1, 2, 15))
+                img.put(color, to=(14, 1, 15, 15))
+
+                # 選取時填滿，不畫勾勾
+                if selected:
+                    img.put(color, to=(5, 5, 11, 11))
+
+                checkbox_images.append(img)
+                return img
+
+            unchecked_img = make_box(selected=False)
+            checked_img = make_box(selected=True)
+
+            indicator_name = f"{element_name}.indicator"
+
+            style.element_create(
+                indicator_name,
+                "image",
+                unchecked_img,
+                ("selected", checked_img),
+            )
+
+            style.layout(
+                style_name,
+                [
+                    (
+                        "Checkbutton.padding",
+                        {
+                            "sticky": "nswe",
+                            "children": [
+                                (indicator_name, {"side": "left", "sticky": ""}),
+                                ("Checkbutton.label", {"side": "left", "sticky": "nswe"}),
+                            ],
+                        },
+                    )
+                ],
+            )
+
+            style.configure(
+                style_name,
+                background= C['panel'],
+                foreground=color,
+                padding=3,
+                font=("Calibri", max(8, int(round(10 * res_scale))), 'bold'),
+            )
+            style.map(
+                style_name,
+                background=[("active", C['panel'])],
+            )
+        # -------------------------
+        # ttk 樣式
+        # -------------------------
+
+        # 面板
+        style.configure("Panel.TFrame", 
+                        background=C["panel"])
+
+        style.configure("Panel.TLabelframe",
+            background=C["panel"],
+            bordercolor=C["border"],
+            relief="solid",
+            padding=5,
+        )
+        style.configure("Panel.TLabelframe.Label",
+            background=C["panel"],
+            foreground="#AFCBCD",
+            font=("Candara", 10, "bold"),
+        )
+
+        # 標籤
+        ui_label_font= font.Font(root= window, family= 'Calibri', size= max(8, int(round(10 * res_scale))), weight= 'bold')
+        style.configure( "Panel.TLabel",
+            background= C["panel"],
+            foreground= C["text"],
+            font= ui_label_font,
+            anchor="center",  # 文字在 Label 內置中
+        )
+        
+        # 一般高度按鈕
+        ui_button_font= font.Font(
+            root= window, 
+            family= f'Calibri', 
+            size= max(8, int(round(10 * res_scale))), 
+            weight= 'bold'
+            )        
+        style.configure("HeightOne.TButton",
+            background= C["cyan"],
+            foreground= C["dark_text"],
+            borderwidth= 0,
+            padding= 40,
+            font= ui_button_font,
+        )
+        style.map("HeightOne.TButton",
+            background=[
+                ("pressed", C["blue_hover"]),
+                ("active", C["blue"]),
+            ],
+        )
+
+        # 雙倍高度按鈕
+        style.configure("HeightTwo.TButton",
+            background= C["cyan"],
+            foreground= C["dark_text"],
+            borderwidth= 0,
+            padding= 10,
+            font= ui_button_font,
+        )
+        style.map("HeightTwo.TButton",
+            background=[
+                ("pressed", C["blue_hover"]),
+                ("active", C["blue"]),
+            ],
+        )
+
+        # 亮藍色主按鈕
+        style.configure("Primary.TButton",
+            background= C["blue"],
+            foreground= "white",
+            borderwidth= 0,
+            padding= 10,
+            font= ui_button_font,
+        )
+        style.map("Primary.TButton",
+            background=[
+                ("pressed", C["blue_hover"]),
+                ("active", C["blue_hover"]),
+            ],
+        )
+
+        # Entry
+        ui_entry_font= font.Font(
+            root= window, 
+            family= f'Calibri', 
+            size= min(10, int(round((10-1) * res_scale)))
+            )        
+        style.configure("TEntry",
+            fieldbackground= C["input"],
+            foreground= C["dark_text"],
+            insertcolor= C["dark_text"],
+            borderwidth= 0,
+            padding= 6,
+            font= ui_entry_font
+        )
+
+        # Combobox
+        ui_combobox_font= font.Font(
+            root= window, 
+            family= f'Calibri', 
+            size= max(10, int(round((10-1) * res_scale)))
+            )        
+        style.configure("TCombobox",
+            fieldbackground= C["combo"],
+            background= C["combo"],
+            foreground= C["dark_text"],
+            arrowcolor= "#A7A7A7",
+            borderwidth= 0,
+            padding= 4,
+            font= ui_combobox_font
+        )
+        style.map("TCombobox",
+            fieldbackground=[
+                ("readonly", C["combo"]),
+                ("disabled", C["combo"]),
+            ],
+            selectbackground=[("readonly", C["combo"])],
+            selectforeground=[("readonly", C["dark_text"])],
+        )
+
+        # RadioButton (pink)
+        ui_radiobutton_font= font.Font(
+            root= window, 
+            family= f'Calibri', 
+            size= max(8, int(round(10 * res_scale)))
+            )
+        style.configure("Pink.TRadiobutton",
+            background= C["panel"],
+            foreground= C["pink"],
+            indicatorcolor= C["cyan"],
+            padding= 4,
+            font= ui_radiobutton_font,
+        )
+        style.map("Pink.TRadiobutton",
+            background= [("active", C["panel"])],
+            indicatorcolor=[
+                ("selected", C["pink"]),
+                ("!selected", C["cyan"]),
+            ],
+        )
+
+        # RadioButton (orange)
+        style.configure("Orange.TRadiobutton",
+            background= C["panel"],
+            foreground= '#F6C6AD',
+            indicatorcolor= C["cyan"],
+            padding= 4,
+            font= ui_radiobutton_font,
+        )
+        style.map("Orange.TRadiobutton",
+            background= [("active", C["panel"])],
+            indicatorcolor=[
+                ("selected", '#F6C6AD'),
+                ("!selected", C["cyan"]),
+            ],
+        )
+
+        # RadioButton (dark pink)
+        style.configure("DarkPink.TRadiobutton",
+            background= C["panel"],
+            foreground= '#E59EDD',
+            indicatorcolor= C["cyan"],
+            padding= 4,
+            font= ui_radiobutton_font,
+        )
+        style.map("DarkPink.TRadiobutton",
+            background= [("active", C["panel"])],
+            indicatorcolor=[
+                ("selected", '#E59EDD'),
+                ("!selected", C["cyan"]),
+            ],
+        )
+
+        # 建立黃色、藍色兩種 Checkbutton 樣式
+        create_checkbox_style(
+            style, "Yellow.TCheckbutton", C['yellow'], "Yellow"
+        )
+        create_checkbox_style(
+            style, "Blue.TCheckbutton", C['light_blue'], "Blue"
+)        
+
+        # -------------------------
+        # 設定按鈕大小, 初始按鈕尺寸以 dpi_scale 調整（width/height 為字元/行數）
+        def set_button_size(base_btn_w, base_btn_h):
+            btn_w = max(4, int(round(base_btn_w * res_scale)))
+            btn_h = max(1, int(round(base_btn_h * res_scale)))
+
+            return btn_w, btn_h
+        
+        def set_entry_width(base_entry_width):
+            entry_w = max(10, int(round(base_entry_width * res_scale)))
+            return entry_w
+        
+        # =============================================================================================================================================================================
+
+        # initial window size (occupy a ratio of monitor)
+        win_w = int(screen_w * 0.9)
+        win_h = int(screen_h * 0.8)
+        window.geometry(f"{win_w}x{win_h}")
+        window.minsize(360, 240)
+
+        # # window.geometry('1500x760+2+2')
+        window.geometry('+2+2')
+        window.configure(bg= '#075568')
+        # window.resizable(True, True)
+
+        window.rowconfigure(0 , weight= 1, uniform= 'row')
+        window.columnconfigure(0 , weight= 2, uniform= 'col')
+        window.columnconfigure(1 , weight= 5, uniform= 'col')
+
+        frame_left= tk.Frame(master= window, background= '#075568')
+        frame_right= tk.Frame(master= window, background= '#075568')
+
+        frame_left.grid(row= 0, column= 0, padx= 2, pady= 2, sticky= 'nesw')
+        frame_right.grid(row= 0, column= 1, padx= 2, pady= 2, sticky= 'nesw')
+
+        # Left Area  ==============================================================================================================================================
+        
+        # Scale/Offset/Trigger  ===================================================================================================================================
+        entry_width_scale_area= set_entry_width(base_entry_width= 20)
+        button_width_scale_area, button_height_scale_area= set_button_size(base_btn_w= 20, base_btn_h= 1)
+
+        scale_frame = ScaleLabelFrame(master= frame_left, settings= settings, mxr= mxr, button_width= button_width_scale_area, entry_width= entry_width_scale_area)
+        threshold_frame = ThresholdLabelFrame(master= frame_left, settings= settings, mxr= mxr, button_width= button_width_scale_area, entry_width= entry_width_scale_area)
+        channel_frame = ChannelLabelFrame(master= frame_left, root= window, settings= settings, mxr= mxr, button_width= button_width_scale_area, entry_width= entry_width_scale_area)
+        control_frame = ControlLabelFrame(master= frame_left, settings= settings, mxr= mxr, button_width= button_width_scale_area, entry_width= entry_width_scale_area)
+        acquisition_frame = AcquisitionLabelFrame(master= frame_left, settings= settings, mxr= mxr, button_width= button_width_scale_area, entry_width= entry_width_scale_area)
+
+        # Right Area  ==============================================================================================================================================
+        frame_right_top= tk.Frame(master= frame_right, background= '#075568')
+        frame_right_bottom_left= tk.Frame(master= frame_right, background= '#075568')
+        frame_right_bottom_right= tk.Frame(master= frame_right, background= '#075568')
+
+        measurement_frame= MeasurementLabelFrame(master= frame_right_top, settings= settings, mxr= mxr, button_width= button_width_scale_area, entry_width= entry_width_scale_area)
+        marker_frame= MarkerLabelFrame(master= frame_right_bottom_left, settings= settings, mxr= mxr, button_width= button_width_scale_area, entry_width= entry_width_scale_area)
+        labelname_frame= LabelNameLabelFrame(master= frame_right_bottom_left, settings= settings, mxr= mxr, button_width= button_width_scale_area, entry_width= entry_width_scale_area)
+        saveimage_frame= SaveImageLabelFrame(master= frame_right_bottom_left, settings= settings, mxr= mxr, button_width= button_width_scale_area, entry_width= entry_width_scale_area)
+        saveothers_frame= SaveOthersLabelFrame(master= frame_right_bottom_right, settings= settings, mxr= mxr, button_width= button_width_scale_area, entry_width= entry_width_scale_area)
+        loadwmemory_frame= LoadWmemoryLabelFrame(master= frame_right_bottom_right, settings= settings, mxr= mxr, button_width= button_width_scale_area, entry_width= entry_width_scale_area)
+        loadsetup_frame= LoadSetupLabelFrame(master= frame_right_bottom_right, root= window, settings= settings, mxr= mxr, button_width= button_width_scale_area, entry_width= entry_width_scale_area)
+
+        ################################################
+        # Weight  ==============================================================================================================================================
+        frame_left.rowconfigure(0, weight= 4, uniform= 'row')  # scale/offset/trigger
+        frame_left.rowconfigure(1, weight= 4, uniform= 'row')  # threshold
+        frame_left.rowconfigure(2, weight= 2, uniform= 'row')  # channel
+        frame_left.rowconfigure(3, weight= 2, uniform= 'row')  # control
+        frame_left.rowconfigure(4, weight= 2, uniform= 'row')  # acquisition
+
+        frame_left.columnconfigure(0, weight= 1, uniform= 'col')
+
+        frame_right.rowconfigure(0, weight= 2, uniform= 'row')  # right top
+        frame_right.rowconfigure(1, weight= 3, uniform= 'row')  # right bottom
+
+        frame_right.columnconfigure(0, weight= 1, uniform= 'col')  # right bottom left
+        frame_right.columnconfigure(1, weight= 1, uniform= 'col')  # right bottom right
+
+        frame_right_top.rowconfigure(0, weight= 1, uniform= 'row')  # measurement
+        frame_right_top.columnconfigure(0, weight= 1, uniform= 'col')
+
+        frame_right_bottom_left.rowconfigure(0, weight= 2, uniform= 'row')  # marker
+        frame_right_bottom_left.rowconfigure(1, weight= 2, uniform= 'row')  # label/bookmark
+        frame_right_bottom_left.rowconfigure(2, weight= 1, uniform= 'row')  # save image
+        frame_right_bottom_left.columnconfigure(0, weight= 1, uniform= 'col')
+
+        frame_right_bottom_right.rowconfigure(0, weight= 2, uniform= 'row')  # save others
+        frame_right_bottom_right.rowconfigure(1, weight= 2, uniform= 'row')  # load waveform
+        frame_right_bottom_right.rowconfigure(2, weight= 3, uniform= 'row')  # load setup
+        frame_right_bottom_right.columnconfigure(0, weight= 1, uniform= 'col')
+        ###########################
+        
+        # Grid  ==============================================================================================================================================
+        scale_frame.grid(row= 0, column= 0, padx= 2, pady= 2, sticky= 'nesw')
+        threshold_frame.grid(row= 1, column= 0, padx= 2, pady= 2, sticky= 'nesw')
+        channel_frame.grid(row= 2, column= 0, padx= 2, pady= 2, sticky= 'nesw')
+        control_frame.grid(row= 3, column= 0, padx= 2, pady= 2, sticky= 'nesw')
+        acquisition_frame.grid(row= 4, column= 0, padx= 2, pady= 2, sticky= 'nesw')
+
+        frame_right_top.grid(row= 0, column= 0, padx= 2, pady= 2, columnspan= 2, sticky= 'nesw')
+        frame_right_bottom_left.grid(row= 1, column= 0, padx= 2, pady= 2, sticky= 'nesw')
+        frame_right_bottom_right.grid(row= 1, column= 1, padx= 2, pady= 2, sticky= 'nesw')
+
+        measurement_frame.grid(row= 0, column= 0, padx= 2, pady= 2, sticky= 'nesw')
+        
+        marker_frame.grid(row= 0, column= 0, padx= 2, pady= 2, sticky= 'nesw')
+        labelname_frame.grid(row= 1, column= 0, padx= 2, pady= 2, sticky= 'nesw')
+        saveimage_frame.grid(row= 2, column= 0, padx= 2, pady= 2, sticky= 'nesw')
+        
+        saveothers_frame.grid(row= 0, column= 0, padx= 2, pady= 2, sticky= 'nesw')
+        loadwmemory_frame.grid(row= 1, column= 0, padx= 2, pady= 2, sticky= 'nesw')
+        loadsetup_frame.grid(row= 2, column= 0, padx= 2, pady= 2, sticky= 'nesw')
+        ###########################
+
+        # ToolTip(combobox_voltage_scale, '可用滑鼠滾輪選擇\n新增選項: 輸入後按Enter\n刪除選項: 選擇後按Delete')
+        # ToolTip(combobox_voltage_offset, '可用滑鼠滾輪選擇\n新增選項: 輸入後按Enter\n刪除選項: 選擇後按Delete')
+        # ToolTip(combobox_trigger_level, '可用滑鼠滾輪選擇\n新增選項: 輸入後按Enter\n刪除選項: 選擇後按Delete')
+        # ToolTip(button_waveform_intensity, '可用滑鼠滾輪調整數字大小')
+        # ToolTip(combobox_start_risefall, '嗚啦!')
+        # ToolTip(combobox_start_N, '呀哈!')
+        # ToolTip(combobox_stop_risefall, '噗嚕!')
+        # ToolTip(combobox_general_percent_top, '可用滑鼠滾輪選擇\n新增選項: 輸入後按Enter\n刪除選項: 選擇後按Delete')
+        # ToolTip(combobox_general_percent_middle, '可用滑鼠滾輪選擇\n新增選項: 輸入後按Enter\n刪除選項: 選擇後按Delete')
+        # ToolTip(combobox_general_percent_base, '可用滑鼠滾輪選擇\n新增選項: 輸入後按Enter\n刪除選項: 選擇後按Delete')
+        # ToolTip(combobox_general_value_top, '可用滑鼠滾輪選擇\n新增選項: 輸入後按Enter\n刪除選項: 選擇後按Delete')
+        # ToolTip(combobox_general_value_middle, '可用滑鼠滾輪選擇\n新增選項: 輸入後按Enter\n刪除選項: 選擇後按Delete')
+        # ToolTip(combobox_general_value_base, '可用滑鼠滾輪選擇\n新增選項: 輸入後按Enter\n刪除選項: 選擇後按Delete')
+        # ToolTip(combobox_risefall_percent_top, '可用滑鼠滾輪選擇\n新增選項: 輸入後按Enter\n刪除選項: 選擇後按Delete')
+        # ToolTip(combobox_risefall_percent_base, '可用滑鼠滾輪選擇\n新增選項: 輸入後按Enter\n刪除選項: 選擇後按Delete')
+        # ToolTip(combobox_risefall_value_top, '可用滑鼠滾輪選擇\n新增選項: 輸入後按Enter\n刪除選項: 選擇後按Delete')
+        # ToolTip(combobox_risefall_value_base, '可用滑鼠滾輪選擇\n新增選項: 輸入後按Enter\n刪除選項: 選擇後按Delete')
+        # ToolTip(entry_label_4, '133 221 333 123 111')
+        # ToolTip(entry_label_6, '電倉鼠!')
+        # ToolTip(button_autoscale, '好的不得了')
+        # ToolTip(button_clear_display, '嗚嚕嗚啦')
+        # ToolTip(button_default, '6666')
+        # ToolTip(checkbutton_marker_2, '防塵套不要亂丟')
+        # ToolTip(checkbutton_marker_9, '花椒串')
+        # ToolTip(combobox_channel_single, '累')
+        # ToolTip(combobox_channel_delta_start, '隨波逐流的')
+        # ToolTip(combobox_channel_delta_stop, '人生')
+        # # ToolTip(e_image_folder, '自己打字，按按鈕會幫你新增資料夾')
+        # ToolTip(entry_image, '嗚哩哩')
+        # ToolTip(entry_image_pc_folder, '可以直接存電腦啦~')
+        # ToolTip(entry_wmemory_folder, '自己打字，按按鈕會幫你新增資料夾')
+        # ToolTip(entry_other_file, 'Channel要選對欸')
+        # ToolTip(entry_wmemory_pc_folder, '示波器有沒有先存檔ㄏㄚˋ')
+        # ToolTip(entry_wmemory_2, '呀哈呀哈')
+        # ToolTip(entry_wmemory_4, '噗嚕!')
+
+        # ToolTip(text_result_mean_3, '取小數點後三位')
+        # ToolTip(text_result_minmax_7, '無條件捨去')
+        # ToolTip(text_result_minmax_9, '芭樂綠茶')
+        # ToolTip(text_result_mean_12, '多多檢查')
+        
+        window.protocol('WM_DELETE_WINDOW', close_window)
+
         window.mainloop()
 
 # 選擇 Scope IP ============================================================================================================================================

@@ -1,18 +1,18 @@
 import tkinter as tk
 from tkinter import ttk
 
-class ScaleLabelFrame(tk.LabelFrame):
-    def __init__(self, master, settings, mxr, colors, button_width, entry_width):
-        super().__init__(master, text= 'Scale/Offset/Trigger', background= colors['labelframe'][0], fg= colors['labelframe'][1], font= ('Candara', 10, 'bold'),)
+class ScaleLabelFrame(ttk.LabelFrame):
+    def __init__(self, master, settings, mxr, button_width, entry_width):
+        super().__init__(master, text= 'Scale/Offset/Trigger', style= 'Panel.TLabelframe')
                 
-        self.frame_scalearea_top= tk.Frame(master= self, background= colors['labelframe'][0])
+        self.frame_scalearea_top= tk.Frame(master= self, background= "#002329")
         # voltage_scale
         self.button_voltage_scale = ttk.Button(
             master= self.frame_scalearea_top, 
             text= 'Voltage Scale (V)', 
             width= button_width,  
             padding= 1, 
-            style= 'normal_height.TButton',
+            style= 'HeightOne.TButton',
             command= lambda: mxr.set_voltage_scale(voltage_scale= self.strvar_voltage_scale.get())
             )
 
@@ -23,7 +23,7 @@ class ScaleLabelFrame(tk.LabelFrame):
         # voltage_offset
         self.button_voltage_offset = ttk.Button(
             master= self.frame_scalearea_top, text= 'Voltage Offset (V)', width= button_width,  padding= 1,
-            style= 'normal_height.TButton',
+            style= 'HeightOne.TButton',
             command= lambda: mxr.set_voltage_offset(voltage_offset= self.strvar_voltage_offset.get())
             )
 
@@ -34,7 +34,7 @@ class ScaleLabelFrame(tk.LabelFrame):
         # timebase scale
         self.button_timebase_scale = ttk.Button(
             master= self.frame_scalearea_top, text= 'Timebase Scale (sec)', width= button_width, padding= 1,
-            style= 'normal_height.TButton',
+            style= 'HeightOne.TButton',
             command= lambda: mxr.set_timebase_scale(timebase_scale= self.strvar_timebase_scale.get())
             )
 
@@ -44,7 +44,7 @@ class ScaleLabelFrame(tk.LabelFrame):
         # timebase offset
         self.button_timebase_offset= ttk.Button(
             master= self.frame_scalearea_top, text= 'Timebase Offset (sec)', width= button_width, padding= 1, 
-            style= 'normal_height.TButton',
+            style= 'HeightOne.TButton',
             command= lambda: mxr.set_timebase_offset(timebase_position= self.strvar_timebase_offset.get())
             )
 
@@ -54,7 +54,7 @@ class ScaleLabelFrame(tk.LabelFrame):
         # trigger channel
         self.button_trigger_channel = ttk.Button(
             master= self.frame_scalearea_top, text= 'Trigger Channel', width= button_width, padding= 1,
-            style= 'normal_height.TButton',
+            style= 'HeightOne.TButton',
             command= lambda: mxr.set_trigger_channel(trigger_channel= self.strvar_trigger_channel.get())
             )
 
@@ -65,7 +65,7 @@ class ScaleLabelFrame(tk.LabelFrame):
         # trigger level
         self.button_trigger_level = ttk.Button(
             master= self.frame_scalearea_top, text= 'Trigger Level (V)', width= button_width, padding= 1, 
-            style= 'normal_height.TButton', 
+            style= 'HeightOne.TButton', 
             command= lambda: mxr.set_trigger_level(trigger_level= self.strvar_trigger_level.get())
             )
 
@@ -73,21 +73,21 @@ class ScaleLabelFrame(tk.LabelFrame):
         self.combobox_trigger_level = ttk.Combobox(
             master= self.frame_scalearea_top, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_trigger_level, style= 'TCombobox', justify= 'center')
 
-        self.frame_scalearea_bottom= tk.Frame(master= self, background= colors['labelframe'][0])
+        self.frame_scalearea_bottom= tk.Frame(master= self, background= "#002329")
         # buttons
         self.button_trigger_mode = ttk.Button(
             master= self.frame_scalearea_bottom, text= 'Trigger Mode', width= button_width, padding= 2, 
-            style= 'double_height.TButton', 
+            style= 'HeightTwo.TButton', 
             command= lambda: mxr.set_trigger_mode()
             )
         self.button_trigger_slope = ttk.Button(
             master= self.frame_scalearea_bottom, text= 'Trigger Slope', width= button_width, padding= 2, 
-            style= 'double_height.TButton', 
+            style= 'HeightTwo.TButton', 
             command= lambda: mxr.set_trigger_slope()
             )
         self.button_set_all = ttk.Button(
             master= self.frame_scalearea_bottom, text= 'All Set', width= button_width, padding= 2, 
-            style= 'special.TButton', 
+            style= 'Primary.TButton', 
             command= lambda: mxr.set_all_scale(
                 voltage_scale= self.strvar_voltage_scale.get(), 
                 voltage_offset= self.strvar_voltage_offset.get(), 
@@ -135,9 +135,9 @@ class ScaleLabelFrame(tk.LabelFrame):
         self.button_trigger_level.grid(row= 3, column= 0, padx= 2, pady= 2, sticky= 'ew')
         self.combobox_trigger_level.grid(row= 3, column= 1, padx= 2, pady= 2, sticky= 'ew')
         ### bottom area
-        self.button_trigger_mode.grid(row= 0, column= 0, padx= 2, pady= 2, sticky= 'w')
-        self.button_trigger_slope.grid(row= 0, column= 1, padx= 2, pady= 2, sticky= 'w')
-        self.button_set_all.grid(row= 0, column= 2, padx= 2, pady= 2, sticky= 'w')
+        self.button_trigger_mode.grid(row= 0, column= 0, padx= 2, pady= 2, sticky= 'nsew')
+        self.button_trigger_slope.grid(row= 0, column= 1, padx= 2, pady= 2, sticky= 'nsew')
+        self.button_set_all.grid(row= 0, column= 2, padx= 2, pady= 2, sticky= 'nsew')
         ###########################
         
         ## settings  ==============================================================================================================================================
