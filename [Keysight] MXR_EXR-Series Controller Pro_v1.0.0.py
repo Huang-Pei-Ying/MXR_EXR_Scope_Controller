@@ -317,7 +317,7 @@ def main_window(scope_ip):
                 background= C['panel'],
                 foreground=color,
                 padding=3,
-                font=("Calibri", max(8, int(round(10 * res_scale))), 'bold'),
+                font=("Candara", max(8, int(round(10 * res_scale))), 'bold'),
             )
             style.map(
                 style_name,
@@ -355,7 +355,7 @@ def main_window(scope_ip):
         # 一般高度按鈕
         ui_button_font= font.Font(
             root= window, 
-            family= f'Calibri', 
+            family= f'Candara', 
             size= max(8, int(round(10 * res_scale))), 
             weight= 'bold'
             )        
@@ -363,7 +363,7 @@ def main_window(scope_ip):
             background= C["cyan"],
             foreground= C["dark_text"],
             borderwidth= 0,
-            padding= 40,
+            padding= 5,
             font= ui_button_font,
         )
         style.map("HeightOne.TButton",
@@ -445,8 +445,9 @@ def main_window(scope_ip):
         # RadioButton (pink)
         ui_radiobutton_font= font.Font(
             root= window, 
-            family= f'Calibri', 
-            size= max(8, int(round(10 * res_scale)))
+            family= f'Candara', 
+            size= max(8, int(round(10 * res_scale))), 
+            weight= 'bold'
             )
         style.configure("Pink.TRadiobutton",
             background= C["panel"],
@@ -503,18 +504,21 @@ def main_window(scope_ip):
             style, "Blue.TCheckbutton", C['light_blue'], "Blue"
 )        
 
-        # -------------------------
-        # 設定按鈕大小, 初始按鈕尺寸以 dpi_scale 調整（width/height 為字元/行數）
-        def set_button_size(base_btn_w, base_btn_h):
-            btn_w = max(4, int(round(base_btn_w * res_scale)))
-            btn_h = max(1, int(round(base_btn_h * res_scale)))
+        # # -------------------------
+        # # 設定按鈕大小, 初始按鈕尺寸以 dpi_scale 調整（width/height 為字元/行數）
+        # def set_button_size(base_btn_w, base_btn_h):
+        #     btn_w = max(4, int(round(base_btn_w * res_scale)))
+        #     btn_h = max(1, int(round(base_btn_h * res_scale)))
 
-            return btn_w, btn_h
+        #     return btn_w, btn_h
         
-        def set_entry_width(base_entry_width):
-            entry_w = max(10, int(round(base_entry_width * res_scale)))
-            return entry_w
+        # def set_entry_width(base_entry_width):
+        #     entry_w = max(10, int(round(base_entry_width * res_scale)))
+        #     return entry_w
         
+        # entry_width_scale_area= set_entry_width(base_entry_width= 20)
+        # button_width_scale_area, button_height_scale_area= set_button_size(base_btn_w= 20, base_btn_h= 1)
+
         # =============================================================================================================================================================================
 
         # initial window size (occupy a ratio of monitor)
@@ -541,27 +545,25 @@ def main_window(scope_ip):
         # Left Area  ==============================================================================================================================================
         
         # Scale/Offset/Trigger  ===================================================================================================================================
-        entry_width_scale_area= set_entry_width(base_entry_width= 20)
-        button_width_scale_area, button_height_scale_area= set_button_size(base_btn_w= 20, base_btn_h= 1)
 
-        scale_frame = ScaleLabelFrame(master= frame_left, settings= settings, mxr= mxr, button_width= button_width_scale_area, entry_width= entry_width_scale_area)
-        threshold_frame = ThresholdLabelFrame(master= frame_left, settings= settings, mxr= mxr, button_width= button_width_scale_area, entry_width= entry_width_scale_area)
-        channel_frame = ChannelLabelFrame(master= frame_left, root= window, settings= settings, mxr= mxr, button_width= button_width_scale_area, entry_width= entry_width_scale_area)
-        control_frame = ControlLabelFrame(master= frame_left, settings= settings, mxr= mxr, button_width= button_width_scale_area, entry_width= entry_width_scale_area)
-        acquisition_frame = AcquisitionLabelFrame(master= frame_left, settings= settings, mxr= mxr, button_width= button_width_scale_area, entry_width= entry_width_scale_area)
+        scale_frame = ScaleLabelFrame(master= frame_left, settings= settings, mxr= mxr)
+        threshold_frame = ThresholdLabelFrame(master= frame_left, settings= settings, mxr= mxr)
+        channel_frame = ChannelLabelFrame(master= frame_left, root= window, settings= settings, mxr= mxr)
+        control_frame = ControlLabelFrame(master= frame_left, settings= settings, mxr= mxr)
+        acquisition_frame = AcquisitionLabelFrame(master= frame_left, settings= settings, mxr= mxr)
 
         # Right Area  ==============================================================================================================================================
         frame_right_top= tk.Frame(master= frame_right, background= '#075568')
         frame_right_bottom_left= tk.Frame(master= frame_right, background= '#075568')
         frame_right_bottom_right= tk.Frame(master= frame_right, background= '#075568')
 
-        measurement_frame= MeasurementLabelFrame(master= frame_right_top, settings= settings, mxr= mxr, button_width= button_width_scale_area, entry_width= entry_width_scale_area)
-        marker_frame= MarkerLabelFrame(master= frame_right_bottom_left, settings= settings, mxr= mxr, button_width= button_width_scale_area, entry_width= entry_width_scale_area)
-        labelname_frame= LabelNameLabelFrame(master= frame_right_bottom_left, settings= settings, mxr= mxr, button_width= button_width_scale_area, entry_width= entry_width_scale_area)
-        saveimage_frame= SaveImageLabelFrame(master= frame_right_bottom_left, settings= settings, mxr= mxr, button_width= button_width_scale_area, entry_width= entry_width_scale_area)
-        saveothers_frame= SaveOthersLabelFrame(master= frame_right_bottom_right, settings= settings, mxr= mxr, button_width= button_width_scale_area, entry_width= entry_width_scale_area)
-        loadwmemory_frame= LoadWmemoryLabelFrame(master= frame_right_bottom_right, settings= settings, mxr= mxr, button_width= button_width_scale_area, entry_width= entry_width_scale_area)
-        loadsetup_frame= LoadSetupLabelFrame(master= frame_right_bottom_right, root= window, settings= settings, mxr= mxr, button_width= button_width_scale_area, entry_width= entry_width_scale_area)
+        measurement_frame= MeasurementLabelFrame(master= frame_right_top, settings= settings, mxr= mxr)
+        marker_frame= MarkerLabelFrame(master= frame_right_bottom_left, settings= settings, mxr= mxr)
+        labelname_frame= LabelNameLabelFrame(master= frame_right_bottom_left, settings= settings, mxr= mxr)
+        saveimage_frame= SaveImageLabelFrame(master= frame_right_bottom_left, settings= settings, mxr= mxr)
+        saveothers_frame= SaveOthersLabelFrame(master= frame_right_bottom_right, settings= settings, mxr= mxr)
+        loadwmemory_frame= LoadWmemoryLabelFrame(master= frame_right_bottom_right, settings= settings, mxr= mxr)
+        loadsetup_frame= LoadSetupLabelFrame(master= frame_right_bottom_right, root= window, settings= settings, mxr= mxr)
 
         ################################################
         # Weight  ==============================================================================================================================================

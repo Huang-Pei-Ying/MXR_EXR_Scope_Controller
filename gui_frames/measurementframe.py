@@ -5,7 +5,7 @@ import utils
 from gui_frames.resultwindow import ResultsWindow
 
 class MeasurementLabelFrame(ttk.LabelFrame):
-    def __init__(self, master, settings, mxr, button_width, entry_width):
+    def __init__(self, master, settings, mxr):
         super().__init__(master, text= 'Test items', style="Panel.TLabelframe",)
 
         self.master= master
@@ -23,7 +23,7 @@ class MeasurementLabelFrame(ttk.LabelFrame):
         self.frame_measurement_base_right= tk.Frame(master= self.frame_measurement_base, background= "#002329")
         
         self.button_show_result_table= ttk.Button(
-            master= self.frame_measurement_top_left, text= 'Show Results Table', width= button_width,  padding= 2,
+            master= self.frame_measurement_top_left, text= 'Show Results Table', padding= 2,
             style= 'Primary.TButton',
             command= self.show_results_window
             )
@@ -40,83 +40,83 @@ class MeasurementLabelFrame(ttk.LabelFrame):
 
         self.strvar_measurement_single_channel= tk.StringVar()
         self.combobox_measurement_single_channel= ttk.Combobox(
-            master= self.frame_measurement_top_left, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_measurement_single_channel, 
+            master= self.frame_measurement_top_left, textvariable= self.strvar_measurement_single_channel, 
             style= 'TCombobox', justify= 'center', 
             values= ['1', '2', '3', '4']
             )
         
         self.button_measurement_frequency= ttk.Button(
-            master= self.frame_measurement_top_right, text= 'Frequency', width= button_width,  padding= 2,
+            master= self.frame_measurement_top_right, text= 'Frequency', padding= 2,
             style= 'HeightTwo.TButton',
             command= lambda: mxr.call_measurement_frequency(channel= self.strvar_measurement_single_channel.get())
             )
         self.button_measurement_period= ttk.Button(
-            master= self.frame_measurement_top_right, text= 'Period', width= button_width,  padding= 2,
+            master= self.frame_measurement_top_right, text= 'Period', padding= 2,
             style= 'HeightTwo.TButton',
             command= lambda: mxr.call_measurement_period(channel= self.strvar_measurement_single_channel.get())
             )
         self.button_measurement_dutycycle= ttk.Button(
-            master= self.frame_measurement_top_right, text= 'Duty Cycle', width= button_width,  padding= 2,
+            master= self.frame_measurement_top_right, text= 'Duty Cycle', padding= 2,
             style= 'HeightTwo.TButton',
             command= lambda: mxr.call_measurement_dutycycle(channel= self.strvar_measurement_single_channel.get())
             )
         self.button_measurement_tH= ttk.Button(
-            master= self.frame_measurement_top_right, text= 'High time', width= button_width,  padding= 2,
+            master= self.frame_measurement_top_right, text= 'High time', padding= 2,
             style= 'HeightTwo.TButton',
             command= lambda: mxr.call_measurement_tH(channel= self.strvar_measurement_single_channel.get())
             )
         self.button_measurement_tL= ttk.Button(
-            master= self.frame_measurement_top_right, text= 'Low time', width= button_width,  padding= 2,
+            master= self.frame_measurement_top_right, text= 'Low time', padding= 2,
             style= 'HeightTwo.TButton',
             command= lambda: mxr.call_measurement_tL(channel= self.strvar_measurement_single_channel.get())
             )
         self.button_measurement_tR= ttk.Button(
-            master= self.frame_measurement_top_right, text= 'Rising time', width= button_width,  padding= 2,
+            master= self.frame_measurement_top_right, text= 'Rising time', padding= 2,
             style= 'HeightTwo.TButton',
             command= lambda: mxr.call_measurement_tR(channel= self.strvar_measurement_single_channel.get())
             )
         self.button_measurement_tF= ttk.Button(
-            master= self.frame_measurement_top_right, text= 'Falling time', width= button_width,  padding= 2,
+            master= self.frame_measurement_top_right, text= 'Falling time', padding= 2,
             style= 'HeightTwo.TButton',
             command= lambda: mxr.call_measurement_tF(channel= self.strvar_measurement_single_channel.get())
             )
         self.button_measurement_slewR= ttk.Button(
-            master= self.frame_measurement_top_right, text= 'Slew Rate-Falling', width= button_width,  padding= 2,
+            master= self.frame_measurement_top_right, text= 'Slew Rate-Falling', padding= 2,
             style= 'HeightTwo.TButton',
             command= lambda: mxr.call_measurement_slewrate(channel= self.strvar_measurement_single_channel.get(), 
                                                            direction= 'RISing'))
         self.button_measurement_slewF= ttk.Button(
-            master= self.frame_measurement_top_right, text= 'Slew Rate-Rising', width= button_width,  padding= 2,
+            master= self.frame_measurement_top_right, text= 'Slew Rate-Rising', padding= 2,
             style= 'HeightTwo.TButton',
             command= lambda: mxr.call_measurement_slewrate(channel= self.strvar_measurement_single_channel.get(), 
                                                            direction= 'FALLing'))
         self.button_measurement_perper= ttk.Button(
-            master= self.frame_measurement_top_right, text= '1 per-per', width= button_width,  padding= 2,
+            master= self.frame_measurement_top_right, text= '1 per-per', padding= 2,
             style= 'HeightTwo.TButton',
             command= lambda: mxr.call_measurement_NCJitter(channel= self.strvar_measurement_single_channel.get(), 
                                                            direction= 'RISing'))
         self.button_measurement_VIH= ttk.Button(
-            master= self.frame_measurement_top_right, text= 'VIH', width= button_width,  padding= 2,
+            master= self.frame_measurement_top_right, text= 'VIH', padding= 2,
             style= 'HeightTwo.TButton',
             command= lambda: mxr.call_measurement_VIH(channel= self.strvar_measurement_single_channel.get())
             )
         self.button_measurement_VIL= ttk.Button(
-            master= self.frame_measurement_top_right, text= 'VIL', width= button_width,  padding= 2,
+            master= self.frame_measurement_top_right, text= 'VIL', padding= 2,
             style= 'HeightTwo.TButton',
             command= lambda: mxr.call_measurement_VIL(channel= self.strvar_measurement_single_channel.get())
             )
         self.button_measurement_VPP= ttk.Button(
-            master= self.frame_measurement_top_right, text= 'VPP', width= button_width,  padding= 2,
+            master= self.frame_measurement_top_right, text= 'VPP', padding= 2,
             style= 'HeightTwo.TButton',
             command= lambda: mxr.call_measurement_VPP(channel= self.strvar_measurement_single_channel.get())
             )
         self.button_measurement_Vmax= ttk.Button(
-            master= self.frame_measurement_top_right, text= 'Vmax', width= button_width,  padding= 2,
+            master= self.frame_measurement_top_right, text= 'Vmax', padding= 2,
             style= 'HeightTwo.TButton',
             command= lambda: mxr.call_measurement_VMAX(channel= self.strvar_measurement_single_channel.get())
             )
         self.button_measurement_Vmin= ttk.Button(
-            master= self.frame_measurement_top_right, text= 'Vmin', width= button_width,  padding= 2,
+            master= self.frame_measurement_top_right, text= 'Vmin', padding= 2,
             style= 'HeightTwo.TButton',
             command= lambda: mxr.call_measurement_VMIN(channel= self.strvar_measurement_single_channel.get())
             )
@@ -133,7 +133,7 @@ class MeasurementLabelFrame(ttk.LabelFrame):
         )
         self.strvar_modify_delta_name= tk.StringVar()
         self.combobox_modify_delta_name= ttk.Combobox(
-            master= self.frame_measurement_base_left, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_modify_delta_name, 
+            master= self.frame_measurement_base_left, textvariable= self.strvar_modify_delta_name, 
             style= 'TCombobox', justify= 'center', 
             values= ['Setup time', 'Hold time']
             )
@@ -151,7 +151,7 @@ class MeasurementLabelFrame(ttk.LabelFrame):
             ) 
         self.strvar_delta_channel_start= tk.StringVar()
         self.combobox_delta_channel_start= ttk.Combobox(
-            master= self.frame_measurement_base_middle, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_delta_channel_start, 
+            master= self.frame_measurement_base_middle, textvariable= self.strvar_delta_channel_start, 
             style= 'TCombobox', justify= 'center', 
             values= ['1', '2', '3', '4']
             )
@@ -160,12 +160,12 @@ class MeasurementLabelFrame(ttk.LabelFrame):
             ) 
         self.strvar_delta_channel_stop= tk.StringVar()
         self.combobox_delta_channel_stop= ttk.Combobox(
-            master= self.frame_measurement_base_middle, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_delta_channel_stop, 
+            master= self.frame_measurement_base_middle, textvariable= self.strvar_delta_channel_stop, 
             style= 'TCombobox', justify= 'center', 
             values= ['1', '2', '3', '4']
             )
         self.button_deita_channel_switch= ttk.Button(
-            master= self.frame_measurement_base_middle, text= 'Switch', width= button_width,  padding= 1,
+            master= self.frame_measurement_base_middle, text= 'Switch', padding= 1,
             style= 'HeightOne.TButton',
             command= lambda: utils.switch_string(var_1= self.strvar_delta_channel_start, var_2= self.strvar_delta_channel_stop)
             )
@@ -174,7 +174,7 @@ class MeasurementLabelFrame(ttk.LabelFrame):
             ) 
         self.strvar_delta_transition_start= tk.StringVar()
         self.combobox_delta_transition_start= ttk.Combobox(
-            master= self.frame_measurement_base_middle, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_delta_transition_start, 
+            master= self.frame_measurement_base_middle, textvariable= self.strvar_delta_transition_start, 
             style= 'TCombobox', justify= 'center', 
             values= ['Rising', 'Falling']
             )
@@ -183,12 +183,12 @@ class MeasurementLabelFrame(ttk.LabelFrame):
             ) 
         self.strvar_delta_transition_stop= tk.StringVar()
         self.combobox_delta_transition_stop= ttk.Combobox(
-            master= self.frame_measurement_base_middle, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_delta_transition_stop, 
+            master= self.frame_measurement_base_middle, textvariable= self.strvar_delta_transition_stop, 
             style= 'TCombobox', justify= 'center', 
             values= ['Rising', 'Falling']
             )
         self.button_deita_transition_switch= ttk.Button(
-            master= self.frame_measurement_base_middle, text= 'Switch', width= button_width,  padding= 1,
+            master= self.frame_measurement_base_middle, text= 'Switch', padding= 1,
             style= 'HeightOne.TButton',
             command= lambda: utils.switch_string(var_1= self.strvar_delta_transition_start, var_2= self.strvar_delta_transition_stop)
             )
@@ -198,17 +198,17 @@ class MeasurementLabelFrame(ttk.LabelFrame):
             ) 
         self.intvar_delta_edgenum_start= tk.IntVar()
         self.entry_delta_edgenum_start = ttk.Entry(
-            master= self.frame_measurement_base_middle, width= max(10, int(entry_width*0.4)), textvariable= self.intvar_delta_edgenum_start, justify= 'center', 
+            master= self.frame_measurement_base_middle, textvariable= self.intvar_delta_edgenum_start, justify= 'center', 
             style= 'TEntry')
         self.label_delta_edge_arrow= ttk.Label(
             master= self.frame_measurement_base_middle, text= '↓', style= 'Panel.TLabel',
             ) 
         self.intvar_delta_edgenum_stop= tk.IntVar()
         self.entry_delta_edgenum_stop = ttk.Entry(
-            master= self.frame_measurement_base_middle, width= max(10, int(entry_width*0.4)), textvariable= self.intvar_delta_edgenum_stop, justify= 'center', 
+            master= self.frame_measurement_base_middle, textvariable= self.intvar_delta_edgenum_stop, justify= 'center', 
             style= 'TEntry')
         self.button_deita_edgenum_switch= ttk.Button(
-            master= self.frame_measurement_base_middle, text= 'Switch', width= button_width,  padding= 1,
+            master= self.frame_measurement_base_middle, text= 'Switch', padding= 1,
             style= 'HeightOne.TButton',
             command= lambda: utils.switch_string(var_1= self.intvar_delta_edgenum_start, var_2= self.intvar_delta_edgenum_stop)
             )
@@ -217,7 +217,7 @@ class MeasurementLabelFrame(ttk.LabelFrame):
             ) 
         self.strvar_delta_position_start= tk.StringVar()
         self.combobox_delta_position_start= ttk.Combobox(
-            master= self.frame_measurement_base_middle, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_delta_position_start, 
+            master= self.frame_measurement_base_middle, textvariable= self.strvar_delta_position_start, 
             style= 'TCombobox', justify= 'center', 
             values= ['Upper', 'Middle', 'Lower']
             )
@@ -226,17 +226,17 @@ class MeasurementLabelFrame(ttk.LabelFrame):
             ) 
         self.strvar_delta_position_stop= tk.StringVar()
         self.combobox_delta_position_stop= ttk.Combobox(
-            master= self.frame_measurement_base_middle, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_delta_position_stop, 
+            master= self.frame_measurement_base_middle, textvariable= self.strvar_delta_position_stop, 
             style= 'TCombobox', justify= 'center', 
             values= ['Upper', 'Middle', 'Lower']
             )
         self.button_deita_position_switch= ttk.Button(
-            master= self.frame_measurement_base_middle, text= 'Switch', width= button_width,  padding= 1,
+            master= self.frame_measurement_base_middle, text= 'Switch', padding= 1,
             style= 'HeightOne.TButton',
             command= lambda: utils.switch_string(var_1= self.strvar_delta_position_start, var_2= self.strvar_delta_position_stop)
             )
         self.button_measurement_deltatime= ttk.Button(
-            master= self.frame_measurement_base_right, text= 'Delta time', width= button_width,  padding= 2,
+            master= self.frame_measurement_base_right, text= 'Delta time', padding= 2,
             style= 'HeightTwo.TButton',
             command= lambda: mxr.call_measurement_delta_time(
                 is_double_channel= self.intvar_measurement_channel.get(), 
@@ -313,8 +313,8 @@ class MeasurementLabelFrame(ttk.LabelFrame):
         self.frame_measurement_base_right.grid(row= 0, column= 2, padx= 2, pady= 2, sticky= 'nesw')
         
         self.button_show_result_table.grid(row= 0, column= 0, padx= 30, pady= 20, sticky= 'nesw', columnspan= 2)
-        self.radiobutton_single_channel.grid(row= 1, column= 0, padx= 2, pady= 2, sticky= 'nesw')
-        self.combobox_measurement_single_channel.grid(row= 1, column= 1, padx= 2, pady= 2, sticky= 'nesw')
+        self.radiobutton_single_channel.grid(row= 1, column= 0, padx= 20, pady= 2, sticky= 'nesw')
+        self.combobox_measurement_single_channel.grid(row= 1, column= 1, padx= 20, pady= 2, sticky= 'nsw')
 
         self.button_measurement_frequency.grid(row= 0, column= 0, padx= 5, pady= 5, sticky= 'nesw')
         self.button_measurement_period.grid(row= 0, column= 1, padx= 5, pady= 5, sticky= 'nesw')
@@ -334,8 +334,8 @@ class MeasurementLabelFrame(ttk.LabelFrame):
         
         self.label_delta_setting.grid(row= 0, column= 0, padx= 2, pady= 2, sticky= 'nesw')
 
-        self.radiobutton_double_channels.grid(row= 0, column= 0, padx= 2, pady= 2, sticky= 'nesw', columnspan= 2)
-        self.checkbutton_modify_delta_name.grid(row= 1, column= 0, padx= 2, pady= 2, sticky= 'nesw')
+        self.radiobutton_double_channels.grid(row= 0, column= 0, padx= 20, pady= 2, sticky= 'nesw', columnspan= 2)
+        self.checkbutton_modify_delta_name.grid(row= 1, column= 0, padx= 15, pady= 2, sticky= 'nesw')
         self.combobox_modify_delta_name.grid(row= 1, column= 1, padx= 2, pady= 2, sticky= 'ew')
 
         self.label_delta_start.grid(row= 1, column= 0, padx= 2, pady= 2, sticky= 'nesw')
@@ -343,28 +343,28 @@ class MeasurementLabelFrame(ttk.LabelFrame):
         self.label_delta_stop.grid(row= 3, column= 0, padx= 2, pady= 2, sticky= 'nesw')
 
         self.label_delta_channel.grid(row= 0, column= 1, padx= 2, pady= 2, sticky= 'nesw')
-        self.combobox_delta_channel_start.grid(row= 1, column= 1, padx= 2, pady= 2, sticky= 'nesw')
+        self.combobox_delta_channel_start.grid(row= 1, column= 1, padx= 10, pady= 2, sticky= 'nesw')
         self.label_delta_channel_arrow.grid(row= 2, column= 1, padx= 2, pady= 2, sticky= 'nesw')
-        self.combobox_delta_channel_stop.grid(row= 3, column= 1, padx= 2, pady= 2, sticky= 'nesw')
-        self.button_deita_channel_switch.grid(row= 4, column= 1, padx= 5, pady= 5, sticky= 'nesw')
+        self.combobox_delta_channel_stop.grid(row= 3, column= 1, padx= 10, pady= 2, sticky= 'nesw')
+        self.button_deita_channel_switch.grid(row= 4, column= 1, padx= 30, pady= 5, sticky= 'nesw')
 
         self.label_delta_transition.grid(row= 0, column= 2, padx= 2, pady= 2, sticky= 'nesw')
-        self.combobox_delta_transition_start.grid(row= 1, column= 2, padx= 2, pady= 2, sticky= 'nesw')
+        self.combobox_delta_transition_start.grid(row= 1, column= 2, padx= 10, pady= 2, sticky= 'nesw')
         self.label_delta_transition_arrow.grid(row= 2, column= 2, padx= 2, pady= 2, sticky= 'nesw')
-        self.combobox_delta_transition_stop.grid(row= 3, column= 2, padx= 2, pady= 2, sticky= 'nesw')
-        self.button_deita_transition_switch.grid(row= 4, column= 2, padx= 5, pady= 5, sticky= 'nesw')
+        self.combobox_delta_transition_stop.grid(row= 3, column= 2, padx= 10, pady= 2, sticky= 'nesw')
+        self.button_deita_transition_switch.grid(row= 4, column= 2, padx= 30, pady= 5, sticky= 'nesw')
 
         self.label_delta_edge.grid(row= 0, column= 3, padx= 2, pady= 2, sticky= 'nesw')
-        self.entry_delta_edgenum_start.grid(row= 1, column= 3, padx= 2, pady= 2, sticky= 'nesw')
+        self.entry_delta_edgenum_start.grid(row= 1, column= 3, padx= 10, pady= 2, sticky= 'nesw')
         self.label_delta_edge_arrow.grid(row= 2, column= 3, padx= 2, pady= 2, sticky= 'nesw')
-        self.entry_delta_edgenum_stop.grid(row= 3, column= 3, padx= 2, pady= 2, sticky= 'nesw')
-        self.button_deita_edgenum_switch.grid(row= 4, column= 3, padx= 5, pady= 5, sticky= 'nesw')
+        self.entry_delta_edgenum_stop.grid(row= 3, column= 3, padx= 10, pady= 2, sticky= 'nesw')
+        self.button_deita_edgenum_switch.grid(row= 4, column= 3, padx= 30, pady= 5, sticky= 'nesw')
 
         self.label_delta_position.grid(row= 0, column= 4, padx= 2, pady= 2, sticky= 'nesw')
-        self.combobox_delta_position_start.grid(row= 1, column= 4, padx= 2, pady= 2, sticky= 'nesw')
+        self.combobox_delta_position_start.grid(row= 1, column= 4, padx= 10, pady= 2, sticky= 'nesw')
         self.label_delta_position_arrow.grid(row= 2, column= 4, padx= 2, pady= 2, sticky= 'nesw')
-        self.combobox_delta_position_stop.grid(row= 3, column= 4, padx= 2, pady= 2, sticky= 'nesw')
-        self.button_deita_position_switch.grid(row= 4, column= 4, padx= 5, pady= 5, sticky= 'nesw')
+        self.combobox_delta_position_stop.grid(row= 3, column= 4, padx= 10, pady= 2, sticky= 'nesw')
+        self.button_deita_position_switch.grid(row= 4, column= 4, padx= 30, pady= 5, sticky= 'nesw')
 
         self.button_measurement_deltatime.grid(row= 0, column= 0, padx= 30, pady= 50, sticky= 'nesw')
             ###########################

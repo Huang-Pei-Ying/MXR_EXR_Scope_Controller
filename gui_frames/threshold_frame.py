@@ -2,13 +2,13 @@ import tkinter as tk
 from tkinter import ttk
 
 class ThresholdLabelFrame(ttk.LabelFrame):
-    def __init__(self, master, settings, mxr, button_width, entry_width):
+    def __init__(self, master, settings, mxr):
         super().__init__(master, text= 'Threshold', style= 'Panel.TLabelframe',)
 
 
         # general threshold - value ######
         self.button_general_threshold_value = ttk.Button(
-            master= self, text= 'General - Value (V)', width= button_width,  padding= 2, 
+            master= self, text= 'General - Value (V)', padding= 2, 
             style= 'HeightTwo.TButton',
             command= lambda: mxr.set_general_numberic_threshold(
                 numberic_dictionary= {
@@ -29,7 +29,7 @@ class ThresholdLabelFrame(ttk.LabelFrame):
             )
         self.strvar_general_threshold_value_top= tk.StringVar()
         self.combobox_general_threshold_value_top = ttk.Combobox(
-            master= self, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_general_threshold_value_top, style= 'TCombobox', justify= 'center')
+            master= self, textvariable= self.strvar_general_threshold_value_top, style= 'TCombobox', justify= 'center')
         
         ## general threshold - value Middle
         self.label_general_threshold_value_middle= ttk.Label(
@@ -37,7 +37,7 @@ class ThresholdLabelFrame(ttk.LabelFrame):
             )
         self.strvar_general_threshold_value_middle= tk.StringVar()
         self.combobox_general_threshold_value_middle = ttk.Combobox(
-            master= self, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_general_threshold_value_middle, style= 'TCombobox', justify= 'center')
+            master= self, textvariable= self.strvar_general_threshold_value_middle, style= 'TCombobox', justify= 'center')
         
         ## general threshold - value Base
         self.label_general_threshold_value_base= ttk.Label(
@@ -45,11 +45,11 @@ class ThresholdLabelFrame(ttk.LabelFrame):
             )
         self.strvar_general_threshold_value_base= tk.StringVar()
         self.combobox_general_threshold_value_base = ttk.Combobox(
-            master= self, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_general_threshold_value_base, style= 'TCombobox', justify= 'center')
+            master= self, textvariable= self.strvar_general_threshold_value_base, style= 'TCombobox', justify= 'center')
 
         # general threshold - percent ######
         self.button_general_threshold_percent = ttk.Button(
-            master= self, text= 'General - Percentage (%)', width= button_width,  padding= 2, 
+            master= self, text= 'General - Percentage (%)',   padding= 2, 
             style= 'HeightTwo.TButton',
             command= lambda: mxr.set_general_percentage_threshold(
                 percentage_dictionary= {
@@ -70,7 +70,7 @@ class ThresholdLabelFrame(ttk.LabelFrame):
             )
         self.strvar_general_threshold_percent_top= tk.StringVar()
         self.combobox_general_threshold_percent_top = ttk.Combobox(
-            master= self, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_general_threshold_percent_top, style= 'TCombobox', justify= 'center')
+            master= self, textvariable= self.strvar_general_threshold_percent_top, style= 'TCombobox', justify= 'center')
         
         ## general threshold - percent Middle
         self.label_general_threshold_percent_middle= ttk.Label(
@@ -78,7 +78,7 @@ class ThresholdLabelFrame(ttk.LabelFrame):
             )
         self.strvar_general_threshold_percent_middle= tk.StringVar()
         self.combobox_general_threshold_percent_middle = ttk.Combobox(
-            master= self, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_general_threshold_percent_middle, style= 'TCombobox', justify= 'center')
+            master= self, textvariable= self.strvar_general_threshold_percent_middle, style= 'TCombobox', justify= 'center')
         
         ## general threshold - percent Base
         self.label_general_threshold_percent_base= ttk.Label(
@@ -86,11 +86,11 @@ class ThresholdLabelFrame(ttk.LabelFrame):
             )
         self.strvar_general_threshold_percent_base= tk.StringVar()
         self.combobox_general_threshold_percent_base = ttk.Combobox(
-            master= self, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_general_threshold_percent_base, style= 'TCombobox', justify= 'center')
+            master= self, textvariable= self.strvar_general_threshold_percent_base, style= 'TCombobox', justify= 'center')
         
         # Rise/Fall threshold - value ######
         self.button_RF_threshold_value = ttk.Button(
-            master= self, text= 'Ries/Fall - Value (V)', width= button_width,  padding= 2, 
+            master= self, text= 'Ries/Fall - Value (V)',   padding= 2, 
             style= 'HeightTwo.TButton',
             command= lambda: mxr.set_risefall_numberic_threshold(
                 numberic_dictionary= {
@@ -105,7 +105,7 @@ class ThresholdLabelFrame(ttk.LabelFrame):
             )
         self.strvar_RF_threshold_value_top= tk.StringVar()
         self.combobox_RF_threshold_value_top = ttk.Combobox(
-            master= self, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_RF_threshold_value_top, style= 'TCombobox', justify= 'center')
+            master= self, textvariable= self.strvar_RF_threshold_value_top, style= 'TCombobox', justify= 'center')
         
         ## Rise/Fall threshold - value Base
         self.label_RF_threshold_value_base= ttk.Label(
@@ -113,11 +113,11 @@ class ThresholdLabelFrame(ttk.LabelFrame):
             )
         self.strvar_RF_threshold_value_base= tk.StringVar()
         self.combobox_RF_threshold_value_base = ttk.Combobox(
-            master= self, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_RF_threshold_value_base, style= 'TCombobox', justify= 'center')
+            master= self, textvariable= self.strvar_RF_threshold_value_base, style= 'TCombobox', justify= 'center')
 
         # Rise/Fall threshold - percent ######
         self.button_RF_threshold_percent = ttk.Button(
-            master= self, text= 'Ries/Fall - Percentage (%)', width= button_width,  padding= 2, 
+            master= self, text= 'Ries/Fall - Percentage (%)',   padding= 2, 
             style= 'HeightTwo.TButton',
             command= lambda: mxr.set_risefall_percentage_threshold(
                 percentage_dictionary= {
@@ -132,7 +132,7 @@ class ThresholdLabelFrame(ttk.LabelFrame):
             )
         self.strvar_RF_threshold_percent_top= tk.StringVar()
         self.combobox_RF_threshold_percent_top = ttk.Combobox(
-            master= self, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_RF_threshold_percent_top, style= 'TCombobox', justify= 'center')
+            master= self, textvariable= self.strvar_RF_threshold_percent_top, style= 'TCombobox', justify= 'center')
         
         ## Rise/Fall threshold - percent Base
         self.label_RF_threshold_percent_base= ttk.Label(
@@ -140,7 +140,7 @@ class ThresholdLabelFrame(ttk.LabelFrame):
             )
         self.strvar_RF_threshold_percent_base= tk.StringVar()
         self.combobox_RF_threshold_percent_base = ttk.Combobox(
-            master= self, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_RF_threshold_percent_base, style= 'TCombobox', justify= 'center')
+            master= self, textvariable= self.strvar_RF_threshold_percent_base, style= 'TCombobox', justify= 'center')
         ################################################
 
         ### Weight        

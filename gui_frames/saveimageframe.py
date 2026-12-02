@@ -3,7 +3,7 @@ from tkinter import ttk
 import utils
 
 class SaveImageLabelFrame(ttk.LabelFrame):
-    def __init__(self, master, settings, mxr, button_width, entry_width):
+    def __init__(self, master, settings, mxr):
         super().__init__(master, text= 'Save Image - in PC', style="Panel.TLabelframe")
 
         self.label_save_img_pcfolder= ttk.Label(
@@ -11,9 +11,9 @@ class SaveImageLabelFrame(ttk.LabelFrame):
             ) 
         self.strvar_save_img_pcfolder= tk.StringVar()
         self.entry_save_img_pcfolder= ttk.Entry(
-            master= self, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_save_img_pcfolder)
+            master= self, textvariable= self.strvar_save_img_pcfolder)
         self.button_browse_img_pcfolder= ttk.Button(
-            master= self, text= 'Browse', width= button_width,  padding= 1,
+            master= self, text= 'Browse', padding= 1,
             style= 'HeightOne.TButton',
             command= lambda: utils.browse_folder(entry_var= self.strvar_save_img_pcfolder, target_entry= self.entry_save_img_pcfolder)
             )
@@ -22,9 +22,9 @@ class SaveImageLabelFrame(ttk.LabelFrame):
             ) 
         self.strvar_save_img_name= tk.StringVar()
         self.entry_save_img_name= ttk.Entry(
-            master= self, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_save_img_name)
+            master= self, textvariable= self.strvar_save_img_name)
         self.button_save_img_name= ttk.Button(
-            master= self, text= 'Save', width= button_width,  padding= 1,
+            master= self, text= 'Save', padding= 1,
             style= 'HeightOne.TButton',
             command= lambda: mxr.save_pc_image(pc_folder_path= self.strvar_save_img_pcfolder.get(), img_name= self.strvar_save_img_name.get())
             )
@@ -39,13 +39,13 @@ class SaveImageLabelFrame(ttk.LabelFrame):
         ###########################
 
         ## Grid  ==============================================================================================================================================
-        self.label_save_img_pcfolder.grid(row= 0, column= 0, padx= 2, pady= 2, sticky= 'nesw')
-        self.entry_save_img_pcfolder.grid(row= 0, column= 1, padx= 2, pady= 2, sticky= 'ew')
-        self.button_browse_img_pcfolder.grid(row= 0, column= 2, padx= 5, pady= 5, sticky= 'ew')
+        self.label_save_img_pcfolder.grid(row= 0, column= 0, padx= 2, pady= 10, sticky= 'nesw')
+        self.entry_save_img_pcfolder.grid(row= 0, column= 1, padx= 2, pady= 10, sticky= 'nesw')
+        self.button_browse_img_pcfolder.grid(row= 0, column= 2, padx= 5, pady= 10, sticky= 'nesw')
         
-        self.label_save_img_name.grid(row= 1, column= 0, padx= 2, pady= 2, sticky= 'nesw')
-        self.entry_save_img_name.grid(row= 1, column= 1, padx= 2, pady= 2, sticky= 'ew')
-        self.button_save_img_name.grid(row= 1, column= 2, padx= 5, pady= 5, sticky= 'ew')
+        self.label_save_img_name.grid(row= 1, column= 0, padx= 2, pady= 10, sticky= 'nesw')
+        self.entry_save_img_name.grid(row= 1, column= 1, padx= 2, pady= 10, sticky= 'nesw')
+        self.button_save_img_name.grid(row= 1, column= 2, padx= 5, pady= 10, sticky= 'nesw')
         ###########################
 
         ## settings  ==============================================================================================================================================

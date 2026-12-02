@@ -3,7 +3,7 @@ from tkinter import ttk
 import utils
 
 class LoadWmemoryLabelFrame(ttk.LabelFrame):
-    def __init__(self, master, settings, mxr, button_width, entry_width):
+    def __init__(self, master, settings, mxr):
         super().__init__(master, text= 'Load Wmemory', style= 'Panel.TLabelframe',)
 
         self.frame_load_waveform_top= tk.Frame(master= self, background= "#002329")
@@ -19,7 +19,7 @@ class LoadWmemoryLabelFrame(ttk.LabelFrame):
         
         self.strvar_load_waveform_server_segment= tk.StringVar()
         self.combobox_load_waveform_server_segment= ttk.Combobox(
-            master= self.frame_load_waveform_top, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_load_waveform_server_segment, 
+            master= self.frame_load_waveform_top, textvariable= self.strvar_load_waveform_server_segment, 
             style= 'TCombobox', justify= 'center')
 
         self.label_load_waveform_scopefolder= ttk.Label(
@@ -28,10 +28,10 @@ class LoadWmemoryLabelFrame(ttk.LabelFrame):
             ) 
         self.strvar_load_waveform_scopefolder= tk.StringVar()
         self.entry_load_waveform_scopefolder= ttk.Entry(
-            master= self.frame_load_waveform_base, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_load_waveform_scopefolder, 
+            master= self.frame_load_waveform_base, textvariable= self.strvar_load_waveform_scopefolder, 
             style= 'TEntry')
         self.button_load_waveform_browse_scopefolder= ttk.Button(
-            master= self.frame_load_waveform_base, text= 'Browse', width= button_width,  padding= 1,
+            master= self.frame_load_waveform_base, text= 'Browse', padding= 1,
             style= 'HeightOne.TButton',
             command= lambda: utils.browse_folder(entry_var= self.strvar_load_waveform_scopefolder, target_entry= self.entry_load_waveform_scopefolder)
             )
@@ -42,7 +42,7 @@ class LoadWmemoryLabelFrame(ttk.LabelFrame):
             ) 
         self.strvar_load_waveform_wmemory= tk.StringVar()
         self.combobox_load_waveform_wmemory= ttk.Combobox(
-            master= self.frame_load_waveform_base, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_load_waveform_wmemory, 
+            master= self.frame_load_waveform_base, textvariable= self.strvar_load_waveform_wmemory, 
             style= 'TCombobox', justify= 'center', 
             values= ['1', '2', '3', '4']
             )
@@ -53,10 +53,10 @@ class LoadWmemoryLabelFrame(ttk.LabelFrame):
             ) 
         self.strvar_load_waveform_filename= tk.StringVar()
         self.entry_load_waveform_filename= ttk.Entry(
-            master= self.frame_load_waveform_base, width= max(10, int(entry_width*0.4)), textvariable= self.strvar_load_waveform_filename, 
+            master= self.frame_load_waveform_base, textvariable= self.strvar_load_waveform_filename, 
             style= 'TEntry')
         self.button_load_waveform_filename_load= ttk.Button(
-            master= self.frame_load_waveform_base, text= 'Load', width= button_width,  padding= 1,
+            master= self.frame_load_waveform_base, text= 'Load', padding= 1,
             style= 'HeightOne.TButton',
             command= lambda: mxr.load_wmemory(
                 location_choice= self.intvar_load_waveform_savelocation.get(), 
@@ -66,7 +66,7 @@ class LoadWmemoryLabelFrame(ttk.LabelFrame):
                 wme_name= self.strvar_load_waveform_wmemory.get()
             ))
         self.button_load_waveform_filename_clear= ttk.Button(
-            master= self.frame_load_waveform_base, text= 'Clear', width= button_width,  padding= 1,
+            master= self.frame_load_waveform_base, text= 'Clear', padding= 1,
             style= 'HeightOne.TButton',
             command= lambda: mxr.clear_wmemory(channel= self.strvar_load_waveform_wmemory.get())
             )

@@ -2,23 +2,23 @@ import tkinter as tk
 from tkinter import ttk
 
 class MarkerLabelFrame(ttk.LabelFrame):
-    def __init__(self, master, settings, mxr, button_width, entry_width):
+    def __init__(self, master, settings, mxr):
         super().__init__(master, text= 'Measurement / Marker', style="Panel.TLabelframe",)
 
         self.frame_marker_left= tk.Frame(master= self, background= "#002329")
         self.frame_marker_right= tk.Frame(master= self, background= "#002329")
         self.button_delete_measurement= ttk.Button(
-            master= self.frame_marker_left, text= 'Delete Measurement', width= button_width,  padding= 2,
+            master= self.frame_marker_left, text= 'Delete Measurement', padding= 2,
             style= 'HeightTwo.TButton',
             command= lambda: mxr.delete_measurement(tuple_measurement_index= tuple_measurement_index)
             )
         self.button_add_marker= ttk.Button(
-            master= self.frame_marker_left, text= 'Add Marker', width= button_width,  padding= 2,
+            master= self.frame_marker_left, text= 'Add Marker', padding= 2,
             style= 'HeightTwo.TButton',
             command= lambda: mxr.add_marker(is_multi_colors= self.boolvar_multi_color_marker.get(), tuple_marker= tuple_measurement_index)
             )
         self.button_delete_marker= ttk.Button(
-            master= self.frame_marker_left, text= 'Delete Marker', width= button_width,  padding= 2,
+            master= self.frame_marker_left, text= 'Delete Marker', padding= 2,
             style= 'HeightTwo.TButton',
             command= lambda: mxr.delete_marker(tuple_marker= tuple_measurement_index)
             )
@@ -99,14 +99,14 @@ class MarkerLabelFrame(ttk.LabelFrame):
         self.button_add_marker.grid(row= 1, column= 0, padx= 15, pady= 15, sticky= 'nesw')
         self.button_delete_marker.grid(row= 2, column= 0, padx= 15, pady= 15, sticky= 'nesw')
 
-        self.checkbutton_multi_color_marker.grid(row= 0, column= 0, padx= 2, pady= (0,8), sticky= 'nesw', columnspan= 2)
+        self.checkbutton_multi_color_marker.grid(row= 0, column= 0, padx= 70, pady= (0,8), sticky= 'nesw', columnspan= 2)
 
-        self.checkbutton_marker_1.grid(row= 1, column= 0, padx= 2, pady= 2, sticky= 'nesw')
-        self.checkbutton_marker_2.grid(row= 2, column= 0, padx= 2, pady= 2, sticky= 'nesw')
-        self.checkbutton_marker_3.grid(row= 3, column= 0, padx= 2, pady= 2, sticky= 'nesw')
-        self.checkbutton_marker_4.grid(row= 4, column= 0, padx= 2, pady= 2, sticky= 'nesw')
-        self.checkbutton_marker_5.grid(row= 5, column= 0, padx= 2, pady= 2, sticky= 'nesw')
-        self.checkbutton_marker_6.grid(row= 6, column= 0, padx= 2, pady= 2, sticky= 'nesw')
+        self.checkbutton_marker_1.grid(row= 1, column= 0, padx= 30, pady= 2, sticky= 'nesw')
+        self.checkbutton_marker_2.grid(row= 2, column= 0, padx= 30, pady= 2, sticky= 'nesw')
+        self.checkbutton_marker_3.grid(row= 3, column= 0, padx= 30, pady= 2, sticky= 'nesw')
+        self.checkbutton_marker_4.grid(row= 4, column= 0, padx= 30, pady= 2, sticky= 'nesw')
+        self.checkbutton_marker_5.grid(row= 5, column= 0, padx= 30, pady= 2, sticky= 'nesw')
+        self.checkbutton_marker_6.grid(row= 6, column= 0, padx= 30, pady= 2, sticky= 'nesw')
         self.checkbutton_marker_7.grid(row= 1, column= 1, padx= 2, pady= 2, sticky= 'nesw')
         self.checkbutton_marker_8.grid(row= 2, column= 1, padx= 2, pady= 2, sticky= 'nesw')
         self.checkbutton_marker_9.grid(row= 3, column= 1, padx= 2, pady= 2, sticky= 'nesw')

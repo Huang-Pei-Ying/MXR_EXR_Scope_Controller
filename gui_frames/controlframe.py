@@ -2,41 +2,41 @@ import tkinter as tk
 from tkinter import ttk
 
 class ControlLabelFrame(ttk.LabelFrame):
-    def __init__(self, master, settings, mxr, button_width, entry_width):
+    def __init__(self, master, settings, mxr):
         super().__init__(master, text= 'Control', style= 'Panel.TLabelframe',)
 
         self.button_control_run = ttk.Button(
-            master= self, text= 'RUN', width= button_width,  padding= 2, 
+            master= self, text= 'RUN', padding= 2, 
             style= 'HeightTwo.TButton',
             command= lambda: mxr.run()
             )
         self.button_control_stop = ttk.Button(
-            master= self, text= 'STOP', width= button_width,  padding= 2, 
+            master= self, text= 'STOP', padding= 2, 
             style= 'HeightTwo.TButton',
             command= lambda: mxr.stop()
             )
         self.button_control_single = ttk.Button(
-            master= self, text= 'Single', width= button_width,  padding= 2, 
+            master= self, text= 'Single', padding= 2, 
             style= 'HeightTwo.TButton',
             command= lambda: mxr.single()
             )
         self.button_control_autoscale = ttk.Button(
-            master= self, text= 'Auto Scale', width= button_width,  padding= 2, 
+            master= self, text= 'Auto Scale', padding= 2, 
             style= 'HeightTwo.TButton',
             command= lambda: mxr.autoscale()
             )
         self.button_control_default = ttk.Button(
-            master= self, text= 'Default', width= button_width,  padding= 2, 
+            master= self, text= 'Default', padding= 2, 
             style= 'HeightTwo.TButton',
             command= lambda: mxr.default()
             )
         self.button_control_cleardisplay = ttk.Button(
-            master= self, text= 'Clear', width= button_width,  padding= 2, 
+            master= self, text= 'Clear', padding= 2, 
             style= 'HeightTwo.TButton',
             command= lambda: mxr.clear_diaplay()
             )
         self.button_disable_button = ttk.Button(
-            master= self, text= 'Disable', width= button_width,  padding= 2, 
+            master= self, text= 'Disable', padding= 2, 
             style= 'HeightTwo.TButton',
             command= lambda: mxr.switch_button_state(button_list= [
                 self.button_control_autoscale, 
@@ -56,7 +56,7 @@ class ControlLabelFrame(ttk.LabelFrame):
         ## Grid  ==============================================================================================================================================
         self.button_control_run.grid(row= 0, column= 0, padx= 5, pady= 5, sticky= 'nesw')
         self.button_control_stop.grid(row= 0, column= 1, padx= 5, pady= 5, sticky= 'nesw')
-        self.button_control_single.grid(row= 0, column= 2, padx= 5, pady= 5, sticky= 'nes')
+        self.button_control_single.grid(row= 0, column= 2, padx= 5, pady= 5, sticky= 'nesw')
 
         self.button_control_autoscale.grid(row= 1, column= 0, padx= 5, pady= 5, sticky= 'nesw')
         self.button_control_default.grid(row= 1, column= 1, padx= 5, pady= 5, sticky= 'nesw')
