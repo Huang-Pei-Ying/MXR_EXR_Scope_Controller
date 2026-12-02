@@ -148,28 +148,27 @@ def validate_number(new_value, entry):
     # entry.config(foreground="red")
     return True
 
-def set_to_fixty(entry):
+def set_to_fixty(entry, mxr):
     value = 50
     entry.delete(0, tk.END)
     entry.insert(0, str(value))
     update_intensity_color(value, entry= entry)
-    # mxr.check_intensity_setting(intensity_value= 50)
+    mxr.set_intensity_setting(intensity_value= 50)
 
 #####################################
 
 ### 呼叫設定檔
-def block_by_choice(var_value, user_defined_list, standard_list):
+def block_by_choice(var_value, radiobutton_location_scope, var_radiobutton_location_server, user_defined_list, standard_list):
     if var_value == 0: # User defined
+        radiobutton_location_scope.configure(state= 'normal')
         for i in standard_list:
-            # if i
-            # i.set(value= '')
             i.config(state= 'disabled')
         for j in user_defined_list:
             j.config(state= 'normal')
-    else:
+    else: # Standard
+        radiobutton_location_scope.configure(state= 'disabled')
+        var_radiobutton_location_server.set(value= 1)
         for i in user_defined_list:
-            # if i
-            # i.set(value= '')
             i.config(state= 'disabled')
         for j in standard_list:
             j.config(state= 'normal')

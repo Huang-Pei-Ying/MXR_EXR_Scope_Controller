@@ -13,14 +13,6 @@ class LoadSetupLabelFrame(ttk.LabelFrame):
         self.frame_load_setup_3= tk.Frame(master= self, background= "#002329")
         self.frame_load_setup_4= tk.Frame(master= self, background= "#002329")
 
-        self.intvar_load_setup_call_file_type= tk.IntVar()
-        self.radiobutton_load_setup_user_defined= ttk.Radiobutton(
-            master= self.frame_load_setup_1, text= 'User-defined', value= 0, variable= self.intvar_load_setup_call_file_type, 
-            style= 'DarkPink.TRadiobutton', )
-        self.radiobutton_load_setup_standard= ttk.Radiobutton(
-            master= self.frame_load_setup_1, text= 'Standard', value= 1, variable= self.intvar_load_setup_call_file_type, 
-            style= 'DarkPink.TRadiobutton',)
-
         self.intvar_load_setup_loadlocation= tk.IntVar()
         self.radiobutton_load_setup_location_scope= ttk.Radiobutton(
             master= self.frame_load_setup_1, text= 'Scope Desktop', value= 0, variable= self.intvar_load_setup_loadlocation, 
@@ -32,6 +24,14 @@ class LoadSetupLabelFrame(ttk.LabelFrame):
         self.combobox_load_setup_location_server= ttk.Combobox(
             master= self.frame_load_setup_1, textvariable= self.strvar_load_setup_location_server, 
             style= 'TCombobox', justify= 'center')
+
+        self.intvar_load_setup_call_file_type= tk.IntVar()
+        self.radiobutton_load_setup_user_defined= ttk.Radiobutton(
+            master= self.frame_load_setup_1, text= 'User-defined', value= 0, variable= self.intvar_load_setup_call_file_type, 
+            style= 'DarkPink.TRadiobutton', )
+        self.radiobutton_load_setup_standard= ttk.Radiobutton(
+            master= self.frame_load_setup_1, text= 'Standard', value= 1, variable= self.intvar_load_setup_call_file_type, 
+            style= 'DarkPink.TRadiobutton',)
 
         self.label_load_setup_user_defined_folder= ttk.Label(
             master= self.frame_load_setup_2, text= 'Folder', 
@@ -126,7 +126,8 @@ class LoadSetupLabelFrame(ttk.LabelFrame):
         self.frame_load_setup_1.rowconfigure(1, weight= 1, uniform= 'row')
         self.frame_load_setup_1.columnconfigure(0, weight= 2, uniform= 'col')
         self.frame_load_setup_1.columnconfigure(1, weight= 1, uniform= 'col')
-        self.frame_load_setup_1.columnconfigure(2, weight= 5, uniform= 'col')
+        self.frame_load_setup_1.columnconfigure(2, weight= 1, uniform= 'col')
+        self.frame_load_setup_1.columnconfigure(3, weight= 4, uniform= 'col')
 
         self.frame_load_setup_2.rowconfigure(0, weight= 1, uniform= 'row')
         self.frame_load_setup_2.rowconfigure(1, weight= 1, uniform= 'row')
@@ -152,29 +153,29 @@ class LoadSetupLabelFrame(ttk.LabelFrame):
         self.frame_load_setup_3.grid(row= 2, column= 0, padx= 2, pady= 2, sticky= 'nesw')
         self.frame_load_setup_4.grid(row= 3, column= 0, padx= 2, pady= 2, sticky= 'nesw')
 
-        self.radiobutton_load_setup_user_defined.grid(row= 0, column= 0, padx= 2, pady= 2, sticky= 'nesw')
-        self.radiobutton_load_setup_standard.grid(row= 0, column= 1, padx= 2, pady= 2, sticky= 'nesw', columnspan= 2)
+        self.radiobutton_load_setup_location_scope.grid(row= 0, column= 0, padx= 2, pady= 7, sticky= 'nesw')
+        self.radiobutton_load_setup_location_server.grid(row= 0, column= 1, padx= 2, pady= 7, sticky= 'nesw')
+        self.combobox_load_setup_location_server.grid(row= 0, column= 2, padx= 2, pady= 7, sticky= 'nesw')
 
-        self.radiobutton_load_setup_location_scope.grid(row= 1, column= 0, padx= 2, pady= 2, sticky= 'nesw')
-        self.radiobutton_load_setup_location_server.grid(row= 1, column= 1, padx= 2, pady= 2, sticky= 'nesw')
-        self.combobox_load_setup_location_server.grid(row= 1, column= 2, padx= 2, pady= 2, sticky= 'w')
+        self.radiobutton_load_setup_user_defined.grid(row= 1, column= 0, padx= 2, pady= 7, sticky= 'nesw')
+        self.radiobutton_load_setup_standard.grid(row= 1, column= 1, padx= 2, pady= 7, sticky= 'nesw', columnspan= 2)
 
-        self.label_load_setup_user_defined_folder.grid(row= 0, column= 0, padx= 2, pady= 2, sticky= 'nesw')
-        self.entry_load_setup_user_defined_folder.grid(row= 0, column= 1, padx= 2, pady= 2, sticky= 'ew')
-        self.button_load_setup_user_defined_browse.grid(row= 0, column= 2, padx= 2, pady= 2, sticky= 'ew')
+        self.label_load_setup_user_defined_folder.grid(row= 0, column= 0, padx= 2, pady= 5, sticky= 'nesw')
+        self.entry_load_setup_user_defined_folder.grid(row= 0, column= 1, padx= 2, pady= 5, sticky= 'nesw')
+        self.button_load_setup_user_defined_browse.grid(row= 0, column= 2, padx= 2, pady= 5, sticky= 'nesw')
 
-        self.label_load_setup_user_defined_filename.grid(row= 1, column= 0, padx= 2, pady= 2, sticky= 'nesw')
-        self.entry_load_setup_user_defined_filename.grid(row= 1, column= 1, padx= 2, pady= 2, sticky= 'ew')
-        self.button_load_setup_user_defined_load.grid(row= 1, column= 2, padx= 2, pady= 2, sticky= 'ew')
+        self.label_load_setup_user_defined_filename.grid(row= 1, column= 0, padx= 2, pady= 5, sticky= 'nesw')
+        self.entry_load_setup_user_defined_filename.grid(row= 1, column= 1, padx= 2, pady= 5, sticky= 'nesw')
+        self.button_load_setup_user_defined_load.grid(row= 1, column= 2, padx= 2, pady= 5, sticky= 'nesw')
 
         self.checkbutton_modify_label.grid(row= 0, column= 0, padx= 2, pady= 2, sticky= 'nesw')
         self.checkbutton_modify_timebase.grid(row= 0, column= 1, padx= 2, pady= 2, sticky= 'nesw')
         self.checkbutton_modify_voltage.grid(row= 0, column= 2, padx= 2, pady= 2, sticky= 'nesw')
 
-        self.combobox_load_setup_standard_interface.grid(row= 0, column= 0, padx= 2, pady= 2, sticky= 'ew')
-        self.combobox_load_setup_standard_subfolder.grid(row= 0, column= 1, padx= 2, pady= 2, sticky= 'ew')
-        self.combobox_load_setup_standard_files.grid(row= 0, column= 2, padx= 2, pady= 2, sticky= 'ew')
-        self.button_load_setup_standard_load.grid(row= 0, column= 3, padx= 2, pady= 2, sticky= 'ew')
+        self.combobox_load_setup_standard_interface.grid(row= 0, column= 0, padx= 2, pady= 5, sticky= 'nesw')
+        self.combobox_load_setup_standard_subfolder.grid(row= 0, column= 1, padx= 2, pady= 5, sticky= 'nesw')
+        self.combobox_load_setup_standard_files.grid(row= 0, column= 2, padx= 2, pady= 5, sticky= 'nesw')
+        self.button_load_setup_standard_load.grid(row= 0, column= 3, padx= 2, pady= 5, sticky= 'nesw')
         ###########################
 
         ## settings  ==============================================================================================================================================
@@ -216,11 +217,24 @@ class LoadSetupLabelFrame(ttk.LabelFrame):
             self.button_load_setup_standard_load, 
         ]      
         
-        utils.block_by_choice(var_value= self.intvar_load_setup_call_file_type.get(), user_defined_list= user_defined_list, standard_list= standard_list)            
+        utils.block_by_choice(
+            var_value= self.intvar_load_setup_call_file_type.get(), 
+            radiobutton_location_scope= self.radiobutton_load_setup_location_scope, 
+            var_radiobutton_location_server= self.intvar_load_setup_loadlocation, 
+            user_defined_list= user_defined_list, standard_list= standard_list)            
         
-        self.radiobutton_load_setup_user_defined.config(command= lambda: utils.block_by_choice(var_value= self.intvar_load_setup_call_file_type.get(), user_defined_list= user_defined_list, standard_list= standard_list))
-        self.radiobutton_load_setup_standard.config(command= lambda: utils.block_by_choice(var_value= self.intvar_load_setup_call_file_type.get(), user_defined_list= user_defined_list, standard_list= standard_list)
-                                                        )
+        self.radiobutton_load_setup_user_defined.config(command= lambda: utils.block_by_choice(
+            var_value= self.intvar_load_setup_call_file_type.get(), 
+            radiobutton_location_scope= self.radiobutton_load_setup_location_scope, 
+            var_radiobutton_location_server= self.intvar_load_setup_loadlocation, 
+            user_defined_list= user_defined_list, standard_list= standard_list
+            ))
+        self.radiobutton_load_setup_standard.config(command= lambda: utils.block_by_choice(
+            var_value= self.intvar_load_setup_call_file_type.get(), 
+            radiobutton_location_scope= self.radiobutton_load_setup_location_scope, 
+            var_radiobutton_location_server= self.intvar_load_setup_loadlocation, 
+            user_defined_list= user_defined_list, standard_list= standard_list
+            ))
         interface_options = utils.search_every_interface()
         self.combobox_load_setup_standard_interface.config(values= interface_options)
         

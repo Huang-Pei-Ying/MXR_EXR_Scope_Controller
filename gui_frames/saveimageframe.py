@@ -39,13 +39,13 @@ class SaveImageLabelFrame(ttk.LabelFrame):
         ###########################
 
         ## Grid  ==============================================================================================================================================
-        self.label_save_img_pcfolder.grid(row= 0, column= 0, padx= 2, pady= 10, sticky= 'nesw')
-        self.entry_save_img_pcfolder.grid(row= 0, column= 1, padx= 2, pady= 10, sticky= 'nesw')
-        self.button_browse_img_pcfolder.grid(row= 0, column= 2, padx= 5, pady= 10, sticky= 'nesw')
+        self.label_save_img_pcfolder.grid(row= 0, column= 0, padx= 2, pady= 20, sticky= 'nesw')
+        self.entry_save_img_pcfolder.grid(row= 0, column= 1, padx= 2, pady= 20, sticky= 'nesw')
+        self.button_browse_img_pcfolder.grid(row= 0, column= 2, padx= 5, pady= 20, sticky= 'nesw')
         
-        self.label_save_img_name.grid(row= 1, column= 0, padx= 2, pady= 10, sticky= 'nesw')
-        self.entry_save_img_name.grid(row= 1, column= 1, padx= 2, pady= 10, sticky= 'nesw')
-        self.button_save_img_name.grid(row= 1, column= 2, padx= 5, pady= 10, sticky= 'nesw')
+        self.label_save_img_name.grid(row= 1, column= 0, padx= 2, pady= 20, sticky= 'nesw')
+        self.entry_save_img_name.grid(row= 1, column= 1, padx= 2, pady= 20, sticky= 'nesw')
+        self.button_save_img_name.grid(row= 1, column= 2, padx= 5, pady= 20, sticky= 'nesw')
         ###########################
 
         ## settings  ==============================================================================================================================================

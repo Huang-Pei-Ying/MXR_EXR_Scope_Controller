@@ -43,7 +43,7 @@ class AcquisitionLabelFrame(ttk.LabelFrame):
         self.button_waveform_intensity = ttk.Button(
             master= self, text= 'Waveform Intensity (%)', padding= 1,
             style= 'HeightOne.TButton',
-            command= lambda: mxr.check_intensity_setting(intensity_value= self.strvar_waveform_intensity.get())
+            command= lambda: mxr.set_intensity_setting(intensity_value= self.strvar_waveform_intensity.get())
             )
         self.strvar_waveform_intensity= tk.StringVar()
         self.entry_waveform_intensity = ttk.Entry(
@@ -55,7 +55,7 @@ class AcquisitionLabelFrame(ttk.LabelFrame):
         self.button_set_to_fixty = ttk.Button(
             master= self, text= 'Set 50%', padding= 1,
             style= 'HeightOne.TButton',
-            command= lambda: utils.set_to_fixty(entry= self.entry_waveform_intensity)
+            command= lambda: utils.set_to_fixty(entry= self.entry_waveform_intensity, mxr= mxr)
             )
         self.entry_waveform_intensity.bind("<MouseWheel>", lambda event: utils.on_mouse_wheel(event, self.entry_waveform_intensity))
         self.entry_waveform_intensity.bind("<Button-4>", lambda event: utils.change_intensity_by(entry= self.entry_waveform_intensity, step= 1)) 

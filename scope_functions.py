@@ -2,7 +2,7 @@ import pyvisa
 import time
 from decimal import Decimal
 import tkinter as tk
-from tkinter import filedialog, messagebox, scrolledtext, simpledialog, ttk
+from tkinter import messagebox
 import numpy as np
 import os
 import re
@@ -384,6 +384,15 @@ class MXR:
             ("Measurement 1", "12.5", "12.3", "11.8", "13.1", "20"),
             ("Measurement 2", "8.2", "8.5", "7.9", "9.0", "20"),
             ("Measurement 3", "25.1", "24.8", "23.5", "26.2", "20"),
+            ("Measurement 4", "12.5", "12.3", "11.8", "13.1", "20"),
+            ("Measurement 5", "8.2", "8.5", "7.9", "9.0", "20"),
+            ("Measurement 6", "25.1", "24.8", "23.5", "26.2", "20"),
+            ("Measurement 7", "12.5", "12.3", "11.8", "13.1", "20"),
+            ("Measurement 8", "8.2", "8.5", "7.9", "9.0", "20"),
+            ("Measurement 9", "25.1", "24.8", "23.5", "26.2", "20"),
+            # ("Measurement 10", "12.5", "12.3", "11.8", "13.1", "20"),
+            # ("Measurement 11", "8.2", "8.5", "7.9", "9.0", "20"),
+            # ("Measurement 12", "8.2", "8.5", "7.9", "9.0", "20"),
         ]        
         # meas_name= ['', '', '', '', '', '', '', '', '', '', '', '']
         # result1= ['', '', '', '', '', '', '', '', '', '', '', '']

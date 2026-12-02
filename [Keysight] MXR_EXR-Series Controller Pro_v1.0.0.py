@@ -1,5 +1,5 @@
 import tkinter as tk
-from tkinter import filedialog, messagebox, scrolledtext, simpledialog, ttk
+from tkinter import messagebox, ttk
 import configparser
 import os
 import sys
@@ -250,13 +250,16 @@ def main_window(scope_ip):
             "light_blue": "#78C8E8",       # Checkbutton 文字2
             "blue": "#59C6E8",         # 主按鈕
             "blue_hover": "#43B5D9",
+            "dark_blue_hover": "#338CA7",
+            "dark_cyan": "#5EA4AF", 
+            "deep_dark_cyan": "#49818A", 
             "dark_text": "#002329",
         }
 
         # -------------------------
         # 自訂 Checkbutton 方框圖片
         # 未選取：空心方框
-        # 已選取：實心青色方框，不使用勾勾或叉叉
+        # 已選取：實心青色方框
         # -------------------------
         
         # 保留圖片參照，避免 PhotoImage 被回收
@@ -344,12 +347,16 @@ def main_window(scope_ip):
         )
 
         # 標籤
-        ui_label_font= font.Font(root= window, family= 'Calibri', size= max(8, int(round(10 * res_scale))), weight= 'bold')
+        ui_label_font= font.Font(root= window, family= 'Candara', size= max(8, int(round(10 * res_scale))), weight= 'bold')
         style.configure( "Panel.TLabel",
             background= C["panel"],
             foreground= C["text"],
             font= ui_label_font,
             anchor="center",  # 文字在 Label 內置中
+        )
+        style.map("Panel.TLabel",
+            background=[("disabled", C["panel"])],
+            foreground=[("disabled", "#686C6C")],
         )
         
         # 一般高度按鈕
@@ -368,8 +375,9 @@ def main_window(scope_ip):
         )
         style.map("HeightOne.TButton",
             background=[
-                ("pressed", C["blue_hover"]),
-                ("active", C["blue"]),
+                ("pressed", C["deep_dark_cyan"]),
+                ("active", C["dark_cyan"]),
+                ("disabled", "#686C6C")
             ],
         )
 
@@ -383,8 +391,9 @@ def main_window(scope_ip):
         )
         style.map("HeightTwo.TButton",
             background=[
-                ("pressed", C["blue_hover"]),
-                ("active", C["blue"]),
+                ("pressed", C["deep_dark_cyan"]),
+                ("active", C["dark_cyan"]),
+                ("disabled", "#686C6C"), 
             ],
         )
 
@@ -398,8 +407,9 @@ def main_window(scope_ip):
         )
         style.map("Primary.TButton",
             background=[
-                ("pressed", C["blue_hover"]),
+                ("pressed", C["dark_blue_hover"]),
                 ("active", C["blue_hover"]),
+                ("disabled", "#686C6C"), 
             ],
         )
 
@@ -417,7 +427,11 @@ def main_window(scope_ip):
             padding= 6,
             font= ui_entry_font
         )
-
+        style.map("TEntry",
+            fieldbackground= [("disabled", "#686C6C")],
+            foreground=[("disabled", "#4D4D4D")],
+        )
+        
         # Combobox
         ui_combobox_font= font.Font(
             root= window, 
@@ -436,10 +450,16 @@ def main_window(scope_ip):
         style.map("TCombobox",
             fieldbackground=[
                 ("readonly", C["combo"]),
-                ("disabled", C["combo"]),
+                ("disabled", "#686C6C"),
             ],
-            selectbackground=[("readonly", C["combo"])],
-            selectforeground=[("readonly", C["dark_text"])],
+            selectbackground=[
+                ("readonly", C["combo"]), 
+                ("disabled", "#686C6C")
+            ],
+            selectforeground=[
+                ("readonly", C["dark_text"]),
+                ("disabled", "#4D4D4D")
+            ],
         )
 
         # RadioButton (pink)
@@ -575,8 +595,8 @@ def main_window(scope_ip):
 
         frame_left.columnconfigure(0, weight= 1, uniform= 'col')
 
-        frame_right.rowconfigure(0, weight= 2, uniform= 'row')  # right top
-        frame_right.rowconfigure(1, weight= 3, uniform= 'row')  # right bottom
+        frame_right.rowconfigure(0, weight= 3, uniform= 'row')  # right top
+        frame_right.rowconfigure(1, weight= 5, uniform= 'row')  # right bottom
 
         frame_right.columnconfigure(0, weight= 1, uniform= 'col')  # right bottom left
         frame_right.columnconfigure(1, weight= 1, uniform= 'col')  # right bottom right
@@ -584,14 +604,14 @@ def main_window(scope_ip):
         frame_right_top.rowconfigure(0, weight= 1, uniform= 'row')  # measurement
         frame_right_top.columnconfigure(0, weight= 1, uniform= 'col')
 
-        frame_right_bottom_left.rowconfigure(0, weight= 2, uniform= 'row')  # marker
-        frame_right_bottom_left.rowconfigure(1, weight= 2, uniform= 'row')  # label/bookmark
-        frame_right_bottom_left.rowconfigure(2, weight= 1, uniform= 'row')  # save image
+        frame_right_bottom_left.rowconfigure(0, weight= 3, uniform= 'row')  # marker
+        frame_right_bottom_left.rowconfigure(1, weight= 3, uniform= 'row')  # label/bookmark
+        frame_right_bottom_left.rowconfigure(2, weight= 2, uniform= 'row')  # save image
         frame_right_bottom_left.columnconfigure(0, weight= 1, uniform= 'col')
 
-        frame_right_bottom_right.rowconfigure(0, weight= 2, uniform= 'row')  # save others
-        frame_right_bottom_right.rowconfigure(1, weight= 2, uniform= 'row')  # load waveform
-        frame_right_bottom_right.rowconfigure(2, weight= 3, uniform= 'row')  # load setup
+        frame_right_bottom_right.rowconfigure(0, weight= 4, uniform= 'row')  # save others
+        frame_right_bottom_right.rowconfigure(1, weight= 3, uniform= 'row')  # load waveform
+        frame_right_bottom_right.rowconfigure(2, weight= 5, uniform= 'row')  # load setup
         frame_right_bottom_right.columnconfigure(0, weight= 1, uniform= 'col')
         ###########################
         
@@ -681,18 +701,25 @@ id_window = tk.Tk()
 id_window.title(window_name)
 id_window.resizable(width= False, height= False)
 id_window.geometry('+500+150')
-id_window.configure(background= '#91B6E1')
+id_window.configure(background= '#075568')
 
-l_scope_ip = tk.Label(id_window, text= 'Enter Scope IP', background= '#91B6E1', fg= '#091E87', font= ('Candara', 12, 'bold'),)
+label_scope_ip = tk.Label(id_window, text= 'Enter Scope IP', background= '#075568', fg= '#D9EEEE', font= ('Candara', 12, 'bold'),)
 str_scope_ip = tk.StringVar()
-cb_scope_ip = ttk.Combobox(id_window, textvariable= str_scope_ip, values= scope_ips)
-b_scope_ip = tk.Button(id_window, text= 'OK', width= 10, height= 2, command= lambda: show_main_window(old_scope_ips= scope_ips), )
+combobox_scope_ip = ttk.Combobox(id_window, 
+                           foreground= '#002329', 
+                           textvariable= str_scope_ip, values= scope_ips)
+button_scope_ip = tk.Button(id_window, text= 'OK', width= 10, height= 1, 
+                       background= '#8CC6CF', 
+                       fg= '#002329', 
+                       font= ('Candara', 12, 'bold'), 
+                       command= lambda: show_main_window(old_scope_ips= scope_ips), )
 
-l_ip = tk.Label(id_window, text= '★★★ 確認電腦IP與Scope在同一網域 ★★★', background= '#91B6E1', fg= '#F6044D', font= ('Candara', 14, 'bold'),)
+label_note = tk.Label(id_window, text= '★★★ 確認電腦IP與Scope在同一網域 ★★★', 
+                background= '#075568', fg= '#FFF6A5', font= ('Candara', 14, 'bold'),)
 
-l_scope_ip.pack(padx= 5, pady= 5)
-cb_scope_ip.pack(padx= 5, pady= 5)
-b_scope_ip.pack(padx= 5, pady= 5)
-l_ip.pack(padx= 5, pady= 5)
+label_scope_ip.pack(padx= 5, pady= 5)
+combobox_scope_ip.pack(padx= 5, pady= 5)
+button_scope_ip.pack(padx= 5, pady= 5)
+label_note.pack(padx= 5, pady= 5)
 
 id_window.mainloop()

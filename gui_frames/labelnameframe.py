@@ -154,37 +154,37 @@ class LabelNameLabelFrame(ttk.LabelFrame):
         self.radiobutton_label.grid(row= 0, column= 0, padx= 2, pady= 2, sticky= 'nesw')
         self.radiobutton_bookmark.grid(row= 0, column= 1, padx= 2, pady= 2, sticky= 'nesw')
 
-        self.button_label_channel_1_ckeck.grid(row= 0, column= 0, padx= 5, pady= 10, sticky= 'nesw')
-        self.entry_label_channel_1.grid(row= 0, column= 1, padx= 2, pady= 10, sticky= 'nesw')
-        self.button_label_channel_1_delete.grid(row= 0, column= 2, padx= 5, pady= 10, sticky= 'nesw')
+        self.button_label_channel_1_ckeck.grid(row= 0, column= 0, padx= 5, pady= 8, sticky= 'nesw')
+        self.entry_label_channel_1.grid(row= 0, column= 1, padx= 2, pady= 8, sticky= 'nesw')
+        self.button_label_channel_1_delete.grid(row= 0, column= 2, padx= 5, pady= 8, sticky= 'nesw')
 
-        self.button_label_channel_2_ckeck.grid(row= 1, column= 0, padx= 5, pady= 10, sticky= 'nesw')
-        self.entry_label_channel_2.grid(row= 1, column= 1, padx= 2, pady= 10, sticky= 'nesw')
-        self.button_label_channel_2_delete.grid(row= 1, column= 2, padx= 5, pady= 10, sticky= 'nesw')
+        self.button_label_channel_2_ckeck.grid(row= 1, column= 0, padx= 5, pady= 8, sticky= 'nesw')
+        self.entry_label_channel_2.grid(row= 1, column= 1, padx= 2, pady= 8, sticky= 'nesw')
+        self.button_label_channel_2_delete.grid(row= 1, column= 2, padx= 5, pady= 8, sticky= 'nesw')
 
-        self.button_label_channel_3_ckeck.grid(row= 2, column= 0, padx= 5, pady= 10, sticky= 'nesw')
-        self.entry_label_channel_3.grid(row= 2, column= 1, padx= 2, pady= 10, sticky= 'nesw')
-        self.button_label_channel_3_delete.grid(row= 2, column= 2, padx= 5, pady= 10, sticky= 'nesw')
+        self.button_label_channel_3_ckeck.grid(row= 2, column= 0, padx= 5, pady= 8, sticky= 'nesw')
+        self.entry_label_channel_3.grid(row= 2, column= 1, padx= 2, pady= 8, sticky= 'nesw')
+        self.button_label_channel_3_delete.grid(row= 2, column= 2, padx= 5, pady= 8, sticky= 'nesw')
 
-        self.button_label_channel_4_ckeck.grid(row= 3, column= 0, padx= 5, pady= 10, sticky= 'nesw')
-        self.entry_label_channel_4.grid(row= 3, column= 1, padx= 2, pady= 10, sticky= 'nesw')
-        self.button_label_channel_4_delete.grid(row= 3, column= 2, padx= 5, pady= 10, sticky= 'nesw')
+        self.button_label_channel_4_ckeck.grid(row= 3, column= 0, padx= 5, pady= 8, sticky= 'nesw')
+        self.entry_label_channel_4.grid(row= 3, column= 1, padx= 2, pady= 8, sticky= 'nesw')
+        self.button_label_channel_4_delete.grid(row= 3, column= 2, padx= 5, pady= 8, sticky= 'nesw')
 
-        self.button_label_wmemory_1_ckeck.grid(row= 0, column= 3, padx= 5, pady= 10, sticky= 'nesw')
-        self.entry_label_wmemory_1.grid(row= 0, column= 4, padx= 2, pady= 10, sticky= 'nesw')
-        self.button_label_wmemory_1_delete.grid(row= 0, column= 5, padx= 5, pady= 10, sticky= 'nesw')
+        self.button_label_wmemory_1_ckeck.grid(row= 0, column= 3, padx= 5, pady= 8, sticky= 'nesw')
+        self.entry_label_wmemory_1.grid(row= 0, column= 4, padx= 2, pady= 8, sticky= 'nesw')
+        self.button_label_wmemory_1_delete.grid(row= 0, column= 5, padx= 5, pady= 8, sticky= 'nesw')
 
-        self.button_label_wmemory_2_ckeck.grid(row= 1, column= 3, padx= 5, pady= 10, sticky= 'nesw')
-        self.entry_label_wmemory_2.grid(row= 1, column= 4, padx= 2, pady= 10, sticky= 'nesw')
-        self.button_label_wmemory_2_delete.grid(row= 1, column= 5, padx= 5, pady= 10, sticky= 'nesw')
+        self.button_label_wmemory_2_ckeck.grid(row= 1, column= 3, padx= 5, pady= 8, sticky= 'nesw')
+        self.entry_label_wmemory_2.grid(row= 1, column= 4, padx= 2, pady= 8, sticky= 'nesw')
+        self.button_label_wmemory_2_delete.grid(row= 1, column= 5, padx= 5, pady= 8, sticky= 'nesw')
 
-        self.button_label_wmemory_3_ckeck.grid(row= 2, column= 3, padx= 5, pady= 10, sticky= 'nesw')
-        self.entry_label_wmemory_3.grid(row= 2, column= 4, padx= 2, pady= 10, sticky= 'nesw')
-        self.button_label_wmemory_3_delete.grid(row= 2, column= 5, padx= 5, pady= 10, sticky= 'nesw')
+        self.button_label_wmemory_3_ckeck.grid(row= 2, column= 3, padx= 5, pady= 8, sticky= 'nesw')
+        self.entry_label_wmemory_3.grid(row= 2, column= 4, padx= 2, pady= 8, sticky= 'nesw')
+        self.button_label_wmemory_3_delete.grid(row= 2, column= 5, padx= 5, pady= 8, sticky= 'nesw')
 
-        self.button_label_wmemory_4_ckeck.grid(row= 3, column= 3, padx= 5, pady= 10, sticky= 'nesw')
-        self.entry_label_wmemory_4.grid(row= 3, column= 4, padx= 2, pady= 10, sticky= 'nesw')
-        self.button_label_wmemory_4_delete.grid(row= 3, column= 5, padx= 5, pady= 10, sticky= 'nesw')
+        self.button_label_wmemory_4_ckeck.grid(row= 3, column= 3, padx= 5, pady= 8, sticky= 'nesw')
+        self.entry_label_wmemory_4.grid(row= 3, column= 4, padx= 2, pady= 8, sticky= 'nesw')
+        self.button_label_wmemory_4_delete.grid(row= 3, column= 5, padx= 5, pady= 8, sticky= 'nesw')
         ###########################
 
         ## settings  ==============================================================================================================================================
