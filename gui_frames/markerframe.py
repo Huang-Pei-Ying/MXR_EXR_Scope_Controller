@@ -15,12 +15,12 @@ class MarkerLabelFrame(ttk.LabelFrame):
         self.button_add_marker= ttk.Button(
             master= self.frame_marker_left, text= 'Add Marker', padding= 2,
             style= 'HeightTwo.TButton',
-            command= lambda: mxr.add_marker(is_multi_colors= self.boolvar_multi_color_marker.get(), tuple_marker= tuple_measurement_index)
+            command= lambda: mxr.add_marker(is_multi_colors= self.boolvar_multi_color_marker.get(), tuple_measurement_index= tuple_measurement_index)
             )
         self.button_delete_marker= ttk.Button(
             master= self.frame_marker_left, text= 'Delete Marker', padding= 2,
             style= 'HeightTwo.TButton',
-            command= lambda: mxr.delete_marker(tuple_marker= tuple_measurement_index)
+            command= lambda: mxr.delete_marker(tuple_measurement_index= tuple_measurement_index)
             )
         self.boolvar_multi_color_marker= tk.BooleanVar()
         self.checkbutton_multi_color_marker= ttk.Checkbutton(

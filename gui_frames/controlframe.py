@@ -1,5 +1,6 @@
 import tkinter as tk
 from tkinter import ttk
+import utils
 
 class ControlLabelFrame(ttk.LabelFrame):
     def __init__(self, master, settings, mxr):
@@ -23,27 +24,31 @@ class ControlLabelFrame(ttk.LabelFrame):
         self.button_control_autoscale = ttk.Button(
             master= self, text= 'Auto Scale', padding= 2, 
             style= 'HeightTwo.TButton',
+            state= 'disabled',
             command= lambda: mxr.autoscale()
             )
         self.button_control_default = ttk.Button(
             master= self, text= 'Default', padding= 2, 
             style= 'HeightTwo.TButton',
+            state= 'disabled',
             command= lambda: mxr.default()
             )
         self.button_control_cleardisplay = ttk.Button(
             master= self, text= 'Clear', padding= 2, 
             style= 'HeightTwo.TButton',
+            state= 'disabled',
             command= lambda: mxr.clear_diaplay()
             )
         self.button_disable_button = ttk.Button(
             master= self, text= 'Disable', padding= 2, 
             style= 'HeightTwo.TButton',
-            command= lambda: mxr.switch_button_state(button_list= [
-                self.button_control_autoscale, 
-                self.button_control_default, 
-                self.button_control_cleardisplay, 
-            ])
-            )
+            command= lambda: utils.switch_button_state(
+                button_list= [
+                    self.button_control_autoscale, 
+                    self.button_control_default, 
+                    self.button_control_cleardisplay, 
+                ])
+                )
         ################################################
 
         ### Weight        

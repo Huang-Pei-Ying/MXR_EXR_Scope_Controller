@@ -51,20 +51,17 @@ class MXR:
         if label_type == 0: # label
             self.inst.write(f':DISPlay:LABel ON')
             time.sleep(0.05)
-            for cha in display_dict['CHANnel']:
-                if channel == cha:
-                    if content == '':
-                        self.inst.write(f':CHANnel{channel}:LABel "{channel}"')
-                    else:    
-                        self.inst.write(f':CHANnel{channel}:LABel "{content}"')
-                    time.sleep(0.05)
-            for wme in display_dict['WMEMory']:
-                if wme == channel-4:
-                    if content == '':
-                        self.inst.write(f':WMEMory{channel-4}:LABel "m{channel-4}"')
-                    else:    
-                        self.inst.write(f':WMEMory{channel-4}:LABel "{content}"')
-                    time.sleep(0.05)
+
+            if channel < 5:
+                if content == '':
+                    self.inst.write(f':CHANnel{channel}:LABel "{channel}"')
+                else:    
+                    self.inst.write(f':CHANnel{channel}:LABel "{content}"')
+            else:
+                if content == '':
+                    self.inst.write(f':WMEMory{channel-4}:LABel "m{channel-4}"')
+                else:    
+                    self.inst.write(f':WMEMory{channel-4}:LABel "{content}"')
 
             self.inst.write(f':DISPlay:BOOKmark:DELete:ALL')
             time.sleep(0.05)
@@ -238,17 +235,21 @@ class MXR:
 
     def call_measurement_slewrate(self, channel, direction):
         display_dict= self.judge_channal_wmemory()
+        if direction == 'RISing': 
+            name= 'Rising'
+        else:
+            name= 'Falling'
         for cha in display_dict['CHANnel']:
             if cha == channel:
                 self.inst.write(f':MEASure:SLEWrate CHANnel{cha},{direction}')
                 time.sleep(0.05)
-                self.inst.write(f':MEASure:NAME MEAS1,"{direction} Slew Rate({cha})"')
+                self.inst.write(f':MEASure:NAME MEAS1,"{name} Slew Rate({cha})"')
                 time.sleep(0.05)
         for wme in display_dict['WMEMory']:
             if wme == channel:
                 self.inst.write(f':MEASure:SLEWrate WMEMory{wme},{direction}')
                 time.sleep(0.05)
-                self.inst.write(f':MEASure:NAME MEAS1,"{direction} Slew Rate(m{wme})"')
+                self.inst.write(f':MEASure:NAME MEAS1,"{name} Slew Rate(m{wme})"')
                 time.sleep(0.05)
 
     def call_measurement_tH(self, channel):
@@ -329,21 +330,13 @@ class MXR:
 
     def delete_labelname(self, label_type, channel):
         
-        display_dict= self.judge_channal_wmemory()
-        
-        if label_type == 1: # label
-            self.inst.write(f':DISPlay:LABel OFF')
+        if label_type == 0: # label
+            # self.inst.write(f':DISPlay:LABel OFF')
             time.sleep(0.05)
         else: # bookmark
-            for cha in display_dict['CHANnel']:
-                if cha == channel:
-                    self.inst.write(f':DISPlay:BOOKmark{channel}:DELete')
-                    time.sleep(0.05)
-            for wme in display_dict['WMEMory']:
-                if wme == channel-4:
-                    self.inst.write(f':DISPlay:BOOKmark{channel}:DELete')
-                    time.sleep(0.05)
-
+            self.inst.write(f':DISPlay:BOOKmark{channel}:DELete')
+            time.sleep(0.05)
+            
     def display_channel(self, channel):
         res= self.inst.query(f':CHANnel{channel}:DISPlay?')
         time.sleep(0.05)
@@ -379,112 +372,58 @@ class MXR:
             time.sleep(0.05)
     
     def extract_results(self):
-
-        return [
-            ("Measurement 1", "12.5", "12.3", "11.8", "13.1", "20"),
-            ("Measurement 2", "8.2", "8.5", "7.9", "9.0", "20"),
-            ("Measurement 3", "25.1", "24.8", "23.5", "26.2", "20"),
-            ("Measurement 4", "12.5", "12.3", "11.8", "13.1", "20"),
-            ("Measurement 5", "8.2", "8.5", "7.9", "9.0", "20"),
-            ("Measurement 6", "25.1", "24.8", "23.5", "26.2", "20"),
-            ("Measurement 7", "12.5", "12.3", "11.8", "13.1", "20"),
-            ("Measurement 8", "8.2", "8.5", "7.9", "9.0", "20"),
-            ("Measurement 9", "25.1", "24.8", "23.5", "26.2", "20"),
-            # ("Measurement 10", "12.5", "12.3", "11.8", "13.1", "20"),
-            # ("Measurement 11", "8.2", "8.5", "7.9", "9.0", "20"),
-            # ("Measurement 12", "8.2", "8.5", "7.9", "9.0", "20"),
-        ]        
-        # meas_name= ['', '', '', '', '', '', '', '', '', '', '', '']
-        # result1= ['', '', '', '', '', '', '', '', '', '', '', '']
-        # result2= ['', '', '', '', '', '', '', '', '', '', '', '']
-        # all_results= self.inst.query(f':MEASure:RESults?')
-        # time.sleep(0.05)
-        # for index, value in enumerate(all_results.split(',')):
-        #     if divmod(index, 7)[1] == 0:
-        #         try:
-        #             meas_name[divmod(index, 7)[0]]= value
-        #         except:
-        #             # l_meas_name_1.config(text=f'484超過3個??')
-        #             continue
-        #         if value[0] == 'V':  # 0: Voltage, 1: Time, 2: Slew Rate, 3: Frequency, 4: Duty cycle
-        #             measurement_type = 0 
-        #         elif 'Slew Rate' in value:
-        #             measurement_type = 2
-        #         elif 'Freq' in value:
-        #             measurement_type = 3
-        #         elif 'Duty cycle' in value:
-        #             measurement_type = 4
-        #         elif value == '\n':
-        #             meas_name[divmod(index, 7)[0]] = ''
-        #             continue
-        #         else:
-        #             measurement_type = 1
-            
-        #     if intvar_result_type.get() == 1:  # 選擇Mean Value
-        #         if divmod(index, 7)[1] == 4:
-        #             if measurement_type == 0:
-        #                 final_result_1= self.judge_unit_voltage(value= value)
-        #                 final_result_2= ''
-        #             elif measurement_type == 1:
-        #                 slew= False
-        #                 final_result_1= self.judge_unit_time(value= value, slew= slew)
-        #                 final_result_2= ''
-        #             elif measurement_type == 2:
-        #                 slew= True
-        #                 final_result_1= self.judge_unit_time(value= value, slew= slew)
-        #                 final_result_2= ''
-        #             elif measurement_type == 3:
-        #                 final_result_1= self.judge_unit_frequency(value= value)
-        #                 final_result_2= ''
-        #             elif measurement_type == 4:
-        #                 final_result_1 = f"{float(value):.3f}"+' %'
-        #                 final_result_2= ''
-
-        #             try:
-        #                 result1[divmod(index, 7)[0]]= final_result_1
-        #                 result2[divmod(index, 7)[0]]= final_result_2
-        #             except:
-        #                 continue
-
-        #     elif intvar_result_type.get() == 2:  # 選擇Min & Max Value
-        #         if divmod(index, 7)[1] == 2:
-        #             if measurement_type == 0:
-        #                 final_result_1= self.judge_unit_voltage(value= value)
-        #             elif measurement_type == 1:
-        #                 slew= False
-        #                 final_result_1= self.judge_unit_time(value= value, slew= slew)
-        #             elif measurement_type == 2:
-        #                 slew= True
-        #                 final_result_1= self.judge_unit_time(value= value, slew= slew)
-        #             elif measurement_type == 3:
-        #                 final_result_1= self.judge_unit_frequency(value= value)
-        #             elif measurement_type == 4:
-        #                 final_result_1 = f"{float(value):.3f}"+' %'
-
-        #             try:
-        #                 result1[divmod(index, 7)[0]]= final_result_1
-        #             except:
-        #                 continue
-
-        #         if divmod(index, 7)[1] == 3:
-        #             if measurement_type == 0:
-        #                 final_result_2= self.judge_unit_voltage(value= value)
-        #             elif measurement_type == 1:
-        #                 slew= False
-        #                 final_result_2= self.judge_unit_time(value= value, slew= slew)
-        #             elif measurement_type == 2:
-        #                 slew= True
-        #                 final_result_2= self.judge_unit_time(value= value, slew= slew)
-        #             elif measurement_type == 3:
-        #                 final_result_2= self.judge_unit_frequency(value= value)
-        #             elif measurement_type == 4:
-        #                 final_result_2 = f"{float(value):.3f}"+' %'
-
-        #             try:
-        #                 result2[divmod(index, 7)[0]]= final_result_2
-        #             except:
-        #                 continue
         
+        raw_results= self.inst.query(f':MEASure:RESults?')
+        time.sleep(0.05)
+        # name, current, min, max, mean, std, count
+
+        result_list= []
+        current_list= []
+        for index, value in enumerate(raw_results.split(',')):
+            if divmod(index, 7)[1] == 0: # name 
+                current_list.insert(0, value)
+                
+                # measurement_type= [0: Voltage, 1: Time, 2: Slew Rate, 3: Frequency, 4: Duty cycle]
+                if value[0] == 'V':  
+                    classify_type = 0 
+                elif 'Slew Rate' in value:
+                    classify_type = 2
+                elif 'Freq' in value:
+                    classify_type = 3
+                elif 'Duty cycle' in value:
+                    classify_type = 4
+                elif value == '\n':
+                    # meas_name[divmod(index, 7)[0]] = ''
+                    continue
+                else:
+                    classify_type = 1
+
+            if divmod(index, 7)[1] == 1: # current 
+                processed_result= self.processed_result(measurement_type= classify_type, value= value)
+                current_list.insert(1, processed_result)
+
+            if divmod(index, 7)[1] == 4: # mean 
+                processed_result= self.processed_result(measurement_type= classify_type, value= value)
+                current_list.insert(2, processed_result)
+
+            if divmod(index, 7)[1] == 2: # min 
+                processed_result= self.processed_result(measurement_type= classify_type, value= value)
+                current_list.insert(3, processed_result)
+                
+            if divmod(index, 7)[1] == 3: # max 
+                processed_result= self.processed_result(measurement_type= classify_type, value= value)
+                current_list.insert(4, processed_result)
+                
+            if divmod(index, 7)[1] == 6: # count 
+                x = float(value)
+                current_list.insert(5, f"{x:.0f}")
+                current_tuple= tuple(current_list)
+                result_list.append(current_tuple)
+                current_list= []
+                
+        time.sleep(0.05)
+        return result_list    
+
     def judge_channal_wmemory(self):
         display_dict= {'CHANnel': [],'WMEMory': []}
         for i in range(1, 5):
@@ -504,127 +443,6 @@ class MXR:
                 display_dict['WMEMory'].append(i)
 
         return display_dict
-
-    def judge_unit_frequency(self, value):
-        pattern = r'([+-]?\d*\.?\d+)E([+-]?\d+)'
-        match = re.search(pattern, value)
-        # 提取基數和指數
-        base = float(match.group(1))
-        exponent = int(match.group(2))
-        # 基于不同的指数值进行不同的转换
-        if exponent == 9:
-            return f"{base} GHz"
-        elif exponent == 8:
-            return f"{base * 100} MHz"
-        elif exponent == 7:
-            return f"{base * 10} MHz"
-        elif exponent == 6:
-            return f"{base} MHz"
-        elif exponent == 5:
-            return f"{base * 100} kHz"
-        elif exponent == 4:
-            return f"{base * 10} kHz"
-        elif exponent == 3:
-            return f"{base} kHz"
-        elif exponent == 2:
-            return f"{base * 100} Hz"
-        elif exponent == 1:
-            return f"{base * 10} Hz"
-        else:
-            # 如果指数不在指定的范围内，返回原始文本
-            return f"{base} Hz"
-
-    def judge_unit_time(self, value, slew):
-        pattern = r'([+-]?\d*\.?\d+)E([+-]?\d+)'
-        match = re.search(pattern, value)
-        # 提取基數和指數
-        base = float(match.group(1))
-        exponent = int(match.group(2))
-        if slew:
-            if exponent == 3:
-                return f"{base} V/ms"
-            elif exponent == 4:
-                return f"{base * 10} V/ms"
-            elif exponent == 5:
-                return f"{base * 100} V/ms"
-            elif exponent == 6:
-                return f"{base} V/us"
-            elif exponent == 7:
-                return f"{base * 10} V/us"
-            elif exponent == 8:
-                return f"{base * 100} V/us"
-            elif exponent == 9:
-                return f"{base} V/ns"
-            elif exponent == 10:
-                return f"{base * 10} V/ns"
-            elif exponent == 11:
-                return f"{base * 100} V/ns"
-            elif exponent == 12:
-                return f"{base} V/ps"
-            elif exponent == 13:
-                return f"{base * 10} V/ps"
-            elif exponent == 14:
-                return f"{base * 100} V/ps"
-            elif exponent == 15:
-                return f"{base} V/fs"
-            elif exponent == 16:
-                return f"{base * 10} V/fs"
-            elif exponent == 17:
-                return f"{base * 100} V/fs"
-            else:
-                # 如果指數不在指定的範圍内，返回原始字串
-                return f"{base} V/s"
-        else:
-            if exponent == -9:
-                return f"{base} ns"
-            elif exponent == -8:
-                return f"{base * 10} ns"
-            elif exponent == -7:
-                return f"{base * 100} ns"
-            elif exponent == -6:
-                return f"{base} us"
-            elif exponent == -5:
-                return f"{base * 10} us"
-            elif exponent == -4:
-                return f"{base * 100} us"
-            elif exponent == -3:
-                return f"{base} ms"
-            elif exponent == -2:
-                return f"{base * 10} ms"
-            elif exponent == -1:
-                return f"{base * 100} ms"
-            elif exponent == -12:
-                return f"{base} ps"
-            elif exponent == -11:
-                return f"{base * 10} ps"
-            elif exponent == -10:
-                return f"{base * 100} ps"
-            elif exponent == -15:
-                return f"{base} fs"
-            elif exponent == -14:
-                return f"{base * 10} fs"
-            elif exponent == -13:
-                return f"{base * 100} fs"
-            else:
-                # 如果指數不在指定的範圍内，返回原始字串
-                return f'{base} s'
-            
-    def judge_unit_voltage(self, value):
-        pattern = r'([+-]?\d*\.?\d+)E([+-]?\d+)'
-        match = re.search(pattern, value)
-        # 提取基數和指數
-        base = float(match.group(1))
-        exponent = int(match.group(2))
-        # 基于不同的指数值进行不同的转换
-        if exponent == -3:
-            return f"{base} mV"
-        elif exponent == -2:
-            return f"{base * 10} mV"
-        elif exponent == -1:
-            return f"{base * 100} mV"
-        else:
-            # 如果指数不在指定的范围内，返回原始文本
-            return f"{base} V"
 
     def load_setup(self, root, user_choice: int, location_choice: int, server_code: str, interface: str, sub: str, folder_path: str, setup_name: str, is_keep_timebase: bool, is_keep_voltage: bool, is_keep_labelname: bool):
         
@@ -1084,9 +902,9 @@ class MXR:
     def set_trigger_channel(self, trigger_channel):
         
         # 取得原Trigger channel & Trigger level
-        current_channel= self.inst.query(f':TRIGger:EDGE:SOURce?')
+        current_channel= self.inst.query(f':TRIGger:EDGE:SOURce?').rstrip('\n')
         time.sleep(0.05)
-        current_level= self.inst.query(f':TRIGger:LEVel? {current_channel}')
+        current_level= self.inst.query(f':TRIGger:LEVel? {current_channel}').rstrip('\n')
         time.sleep(0.05)
         
         is_displayed= self.inst.query(f':CHANnel{trigger_channel}:DISPlay?')
@@ -1107,7 +925,7 @@ class MXR:
     def set_trigger_level(self, trigger_level):
         
         # 取得原Trigger channel
-        current_channel= self.inst.query(f':TRIGger:EDGE:SOURce?')
+        current_channel= self.inst.query(f':TRIGger:EDGE:SOURce?').rstrip('\n')
         time.sleep(0.05)
 
         is_displayed= self.inst.query(f':{current_channel}:DISPlay?')
@@ -1188,48 +1006,176 @@ class MXR:
             time.sleep(0.05)
         
         # Timebase
-        self.inst.write(f':TIMebase:SCALe {timebase_scale}')
-        time.sleep(0.05)
-        self.inst.write(f':TIMebase:POSition {timebase_position}')
-        time.sleep(0.05)
+        self.set_timebase_scale(timebase_scale= timebase_scale)
+        self.set_timebase_offset(timebase_position= timebase_position)
         
         # Trigger
-        is_displayed= self.inst.query(f':{trigger_channel}:DISPlay?')
+        is_displayed= self.inst.query(f':CHANnel{trigger_channel}:DISPlay?')
         time.sleep(0.05)
         if not is_displayed == '1\n':
-            self.inst.write(f':{trigger_channel}:DISPlay ON')
+            self.inst.write(f':CHANnel{trigger_channel}:DISPlay ON')
             time.sleep(0.05)
 
-        self.inst.write(f':TRIGger:EDGE:SOURce {trigger_channel}')
+        self.inst.write(f':TRIGger:EDGE:SOURce CHANnel{trigger_channel}')
         time.sleep(0.05)
-        self.inst.write(f':TRIGger:LEVel {trigger_channel},{trigger_level}')
+        self.inst.write(f':TRIGger:LEVel CHANnel{trigger_channel},{trigger_level}')
         time.sleep(0.05)
 
         if not is_displayed == '1\n':
-            self.inst.write(f':{trigger_channel}:DISPlay OFF')
+            self.inst.write(f':CHANnel{trigger_channel}:DISPlay OFF')
             time.sleep(0.05)
 
-    def call_channel_and_label(self, root, channel: int):
+    def call_channel_and_label(self, frame, change_channel: int):
         
-        display_dict= self.judge_channal_wmemory()
+        res= self.display_channel(channel= change_channel)
+        
+        time.sleep(0.05)
 
-        for cha in display_dict['CHANnel']:
-            if cha == channel:
-                res= self.display_channel(channel= cha)
-                if res == '1\n':
-                    try:
-                        self.delete_labelname(label_type= root.labelnameframe.LabelNameLabelFrame.get_value()[0], channel= channel)
-                    except:
-                        pass
-                else: 
-                    self.add_labelname(label_type= root.labelnameframe.LabelNameLabelFrame.get_value()[0], channel= channel, content= root.labelnameframe.LabelNameLabelFrame.get_value()[1][channel-1])
-        for wme in display_dict['WMEMory']:
-            if wme == channel-4:
-                res= self.display_wmemory(wmemory= wme)
-                if res == '1\n':
-                    try:
-                        self.delete_labelname(label_type= root.labelnameframe.LabelNameLabelFrame.get_value()[0], channel= channel)
-                    except:
-                        pass
-                else: 
-                    self.add_labelname(label_type= root.labelnameframe.LabelNameLabelFrame.get_value()[0], channel= channel, content= root.labelnameframe.LabelNameLabelFrame.get_value()[1][channel-1])
+        if res == '1\n':
+            current_display= self.judge_channal_wmemory()
+            for i in current_display['CHANnel']:
+                self.add_labelname(label_type= frame.get_value()[0], channel= i, content= frame.get_value()[1][i-1])
+            for j in current_display['WMEMory']:
+                self.add_labelname(label_type= frame.get_value()[0], channel= j, content= frame.get_value()[1][j-1])
+            pass
+        else:
+            self.add_labelname(label_type= frame.get_value()[0], channel= change_channel, content= frame.get_value()[1][change_channel-1])
+        
+    ### 整理
+    def processed_result(self, measurement_type, value):
+        if measurement_type == 0:
+            result= self.judge_unit_voltage(value= value)
+        elif measurement_type == 1:
+            slew= False
+            result= self.judge_unit_time(value= value, slew= slew)
+        elif measurement_type == 2:
+            slew= True
+            result= self.judge_unit_time(value= value, slew= slew)
+        elif measurement_type == 3:
+            result= self.judge_unit_frequency(value= value)
+        elif measurement_type == 4:
+            result= f"{float(value):.3f}"+' %'
+        
+        return result
+                    
+    def judge_unit_frequency(self, value):
+        pattern = r'([+-]?\d*\.?\d+)E([+-]?\d+)'
+        match = re.search(pattern, value)
+        # 提取基數和指數
+        base = float(match.group(1))
+        exponent = int(match.group(2))
+        # 基于不同的指数值进行不同的转换
+        if exponent == 9:
+            return f"{base} GHz"
+        elif exponent == 8:
+            return f"{base * 100} MHz"
+        elif exponent == 7:
+            return f"{base * 10} MHz"
+        elif exponent == 6:
+            return f"{base} MHz"
+        elif exponent == 5:
+            return f"{base * 100} kHz"
+        elif exponent == 4:
+            return f"{base * 10} kHz"
+        elif exponent == 3:
+            return f"{base} kHz"
+        elif exponent == 2:
+            return f"{base * 100} Hz"
+        elif exponent == 1:
+            return f"{base * 10} Hz"
+        else:
+            # 如果指数不在指定的范围内，返回原始文本
+            return f"{base} Hz"
+
+    def judge_unit_time(self, value, slew):
+        pattern = r'([+-]?\d*\.?\d+)E([+-]?\d+)'
+        match = re.search(pattern, value)
+        # 提取基數和指數
+        base = float(match.group(1))
+        exponent = int(match.group(2))
+        if slew:
+            if exponent == 3:
+                return f"{base} V/ms"
+            elif exponent == 4:
+                return f"{base * 10} V/ms"
+            elif exponent == 5:
+                return f"{base * 100} V/ms"
+            elif exponent == 6:
+                return f"{base} V/us"
+            elif exponent == 7:
+                return f"{base * 10} V/us"
+            elif exponent == 8:
+                return f"{base * 100} V/us"
+            elif exponent == 9:
+                return f"{base} V/ns"
+            elif exponent == 10:
+                return f"{base * 10} V/ns"
+            elif exponent == 11:
+                return f"{base * 100} V/ns"
+            elif exponent == 12:
+                return f"{base} V/ps"
+            elif exponent == 13:
+                return f"{base * 10} V/ps"
+            elif exponent == 14:
+                return f"{base * 100} V/ps"
+            elif exponent == 15:
+                return f"{base} V/fs"
+            elif exponent == 16:
+                return f"{base * 10} V/fs"
+            elif exponent == 17:
+                return f"{base * 100} V/fs"
+            else:
+                # 如果指數不在指定的範圍内，返回原始字串
+                return f"{base} V/s"
+        else:
+            if exponent == -9:
+                return f"{base} ns"
+            elif exponent == -8:
+                return f"{base * 10} ns"
+            elif exponent == -7:
+                return f"{base * 100} ns"
+            elif exponent == -6:
+                return f"{base} us"
+            elif exponent == -5:
+                return f"{base * 10} us"
+            elif exponent == -4:
+                return f"{base * 100} us"
+            elif exponent == -3:
+                return f"{base} ms"
+            elif exponent == -2:
+                return f"{base * 10} ms"
+            elif exponent == -1:
+                return f"{base * 100} ms"
+            elif exponent == -12:
+                return f"{base} ps"
+            elif exponent == -11:
+                return f"{base * 10} ps"
+            elif exponent == -10:
+                return f"{base * 100} ps"
+            elif exponent == -15:
+                return f"{base} fs"
+            elif exponent == -14:
+                return f"{base * 10} fs"
+            elif exponent == -13:
+                return f"{base * 100} fs"
+            else:
+                # 如果指數不在指定的範圍内，返回原始字串
+                return f'{base} s'
+            
+    def judge_unit_voltage(self, value):
+        pattern = r'([+-]?\d*\.?\d+)E([+-]?\d+)'
+        match = re.search(pattern, value)
+        # 提取基數和指數
+        base = float(match.group(1))
+        exponent = int(match.group(2))
+        # 基于不同的指数值进行不同的转换
+        if exponent == -3:
+            return f"{base} mV"
+        elif exponent == -2:
+            return f"{base * 10} mV"
+        elif exponent == -1:
+            return f"{base * 100} mV"
+        else:
+            # 如果指数不在指定的范围内，返回原始文本
+            return f"{base} V"
+

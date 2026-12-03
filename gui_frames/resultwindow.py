@@ -6,7 +6,7 @@ class ResultsWindow:
     def __init__(self, parent, mxr):
         self.window = tk.Toplevel(parent)
         self.window.title("Results")
-        self.window.geometry("1100x600")
+        self.window.geometry("1800x600")
         self.window.configure(bg="#bdbdbd")
 
         self.window.rowconfigure(1, weight=1)
@@ -75,12 +75,12 @@ class ResultsWindow:
         }
 
         widths = {
-            "measurement": 220,
-            "current": 180,
-            "mean": 180,
-            "min": 180,
-            "max": 180,
-            "count": 120,
+            "measurement": 250,
+            "current": 280,
+            "mean": 280,
+            "min": 280,
+            "max": 280,
+            "count": 150,
         }
 
         for column in columns:

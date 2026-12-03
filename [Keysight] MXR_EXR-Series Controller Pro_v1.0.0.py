@@ -568,7 +568,6 @@ def main_window(scope_ip):
 
         scale_frame = ScaleLabelFrame(master= frame_left, settings= settings, mxr= mxr)
         threshold_frame = ThresholdLabelFrame(master= frame_left, settings= settings, mxr= mxr)
-        channel_frame = ChannelLabelFrame(master= frame_left, root= window, settings= settings, mxr= mxr)
         control_frame = ControlLabelFrame(master= frame_left, settings= settings, mxr= mxr)
         acquisition_frame = AcquisitionLabelFrame(master= frame_left, settings= settings, mxr= mxr)
 
@@ -584,6 +583,7 @@ def main_window(scope_ip):
         saveothers_frame= SaveOthersLabelFrame(master= frame_right_bottom_right, settings= settings, mxr= mxr)
         loadwmemory_frame= LoadWmemoryLabelFrame(master= frame_right_bottom_right, settings= settings, mxr= mxr)
         loadsetup_frame= LoadSetupLabelFrame(master= frame_right_bottom_right, root= window, settings= settings, mxr= mxr)
+        channel_frame = ChannelLabelFrame(master= frame_left, frame= labelname_frame, settings= settings, mxr= mxr)
 
         ################################################
         # Weight  ==============================================================================================================================================

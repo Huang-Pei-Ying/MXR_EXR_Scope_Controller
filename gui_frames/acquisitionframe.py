@@ -22,7 +22,7 @@ class AcquisitionLabelFrame(ttk.LabelFrame):
         self.button_smapling_rate_auto = ttk.Button(
             master= self, text= 'Auto Mode', padding= 1,
             style= 'HeightOne.TButton',
-            command= lambda: mxr.acquire_sampling_rate(rate= 'AUTO')
+            command= lambda: mxr.acquire_sampling_rate(sampling_rate= 'AUTO')
             )
         # memory depth
         self.button_memory_depth = ttk.Button(

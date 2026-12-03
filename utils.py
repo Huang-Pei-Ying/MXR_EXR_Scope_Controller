@@ -84,7 +84,7 @@ def asking_window(content: str):
 
 def switch_button_state(button_list: list):
     for button in button_list:
-        if button["state"] == 'normal':
+        if str(button["state"]) == 'normal':
             button.config(state="disabled")
         else:
             button.config(state="normal")

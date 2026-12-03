@@ -10,6 +10,8 @@ class MeasurementLabelFrame(ttk.LabelFrame):
 
         self.master= master
         self.mxr= mxr
+        # 保存目前開啟的結果視窗
+        self.results_window = None        
 
         self.frame_measurement_top= tk.Frame(master= self, background= "#002329")
         self.frame_measurement_middle= tk.Frame(master= self, background= "#002329")
@@ -38,87 +40,87 @@ class MeasurementLabelFrame(ttk.LabelFrame):
             style= 'Orange.TRadiobutton', 
         )
 
-        self.strvar_measurement_single_channel= tk.StringVar()
+        self.intvar_measurement_single_channel= tk.IntVar()
         self.combobox_measurement_single_channel= ttk.Combobox(
-            master= self.frame_measurement_top_left, textvariable= self.strvar_measurement_single_channel, 
+            master= self.frame_measurement_top_left, textvariable= self.intvar_measurement_single_channel, 
             style= 'TCombobox', justify= 'center', 
-            values= ['1', '2', '3', '4']
+            values= [1, 2, 3, 4]
             )
         
         self.button_measurement_frequency= ttk.Button(
             master= self.frame_measurement_top_right, text= 'Frequency', padding= 2,
             style= 'HeightTwo.TButton',
-            command= lambda: mxr.call_measurement_frequency(channel= self.strvar_measurement_single_channel.get())
+            command= lambda: mxr.call_measurement_frequency(channel= self.intvar_measurement_single_channel.get())
             )
         self.button_measurement_period= ttk.Button(
             master= self.frame_measurement_top_right, text= 'Period', padding= 2,
             style= 'HeightTwo.TButton',
-            command= lambda: mxr.call_measurement_period(channel= self.strvar_measurement_single_channel.get())
+            command= lambda: mxr.call_measurement_period(channel= self.intvar_measurement_single_channel.get())
             )
         self.button_measurement_dutycycle= ttk.Button(
             master= self.frame_measurement_top_right, text= 'Duty Cycle', padding= 2,
             style= 'HeightTwo.TButton',
-            command= lambda: mxr.call_measurement_dutycycle(channel= self.strvar_measurement_single_channel.get())
+            command= lambda: mxr.call_measurement_dutycycle(channel= self.intvar_measurement_single_channel.get())
             )
         self.button_measurement_tH= ttk.Button(
             master= self.frame_measurement_top_right, text= 'High time', padding= 2,
             style= 'HeightTwo.TButton',
-            command= lambda: mxr.call_measurement_tH(channel= self.strvar_measurement_single_channel.get())
+            command= lambda: mxr.call_measurement_tH(channel= self.intvar_measurement_single_channel.get())
             )
         self.button_measurement_tL= ttk.Button(
             master= self.frame_measurement_top_right, text= 'Low time', padding= 2,
             style= 'HeightTwo.TButton',
-            command= lambda: mxr.call_measurement_tL(channel= self.strvar_measurement_single_channel.get())
+            command= lambda: mxr.call_measurement_tL(channel= self.intvar_measurement_single_channel.get())
             )
         self.button_measurement_tR= ttk.Button(
             master= self.frame_measurement_top_right, text= 'Rising time', padding= 2,
             style= 'HeightTwo.TButton',
-            command= lambda: mxr.call_measurement_tR(channel= self.strvar_measurement_single_channel.get())
+            command= lambda: mxr.call_measurement_tR(channel= self.intvar_measurement_single_channel.get())
             )
         self.button_measurement_tF= ttk.Button(
             master= self.frame_measurement_top_right, text= 'Falling time', padding= 2,
             style= 'HeightTwo.TButton',
-            command= lambda: mxr.call_measurement_tF(channel= self.strvar_measurement_single_channel.get())
+            command= lambda: mxr.call_measurement_tF(channel= self.intvar_measurement_single_channel.get())
             )
         self.button_measurement_slewR= ttk.Button(
             master= self.frame_measurement_top_right, text= 'Slew Rate-Falling', padding= 2,
             style= 'HeightTwo.TButton',
-            command= lambda: mxr.call_measurement_slewrate(channel= self.strvar_measurement_single_channel.get(), 
+            command= lambda: mxr.call_measurement_slewrate(channel= self.intvar_measurement_single_channel.get(), 
                                                            direction= 'RISing'))
         self.button_measurement_slewF= ttk.Button(
             master= self.frame_measurement_top_right, text= 'Slew Rate-Rising', padding= 2,
             style= 'HeightTwo.TButton',
-            command= lambda: mxr.call_measurement_slewrate(channel= self.strvar_measurement_single_channel.get(), 
+            command= lambda: mxr.call_measurement_slewrate(channel= self.intvar_measurement_single_channel.get(), 
                                                            direction= 'FALLing'))
         self.button_measurement_perper= ttk.Button(
             master= self.frame_measurement_top_right, text= '1 per-per', padding= 2,
             style= 'HeightTwo.TButton',
-            command= lambda: mxr.call_measurement_NCJitter(channel= self.strvar_measurement_single_channel.get(), 
+            command= lambda: mxr.call_measurement_NCJitter(channel= self.intvar_measurement_single_channel.get(), 
                                                            direction= 'RISing'))
         self.button_measurement_VIH= ttk.Button(
             master= self.frame_measurement_top_right, text= 'VIH', padding= 2,
             style= 'HeightTwo.TButton',
-            command= lambda: mxr.call_measurement_VIH(channel= self.strvar_measurement_single_channel.get())
+            command= lambda: mxr.call_measurement_VIH(channel= self.intvar_measurement_single_channel.get())
             )
         self.button_measurement_VIL= ttk.Button(
             master= self.frame_measurement_top_right, text= 'VIL', padding= 2,
             style= 'HeightTwo.TButton',
-            command= lambda: mxr.call_measurement_VIL(channel= self.strvar_measurement_single_channel.get())
+            command= lambda: mxr.call_measurement_VIL(channel= self.intvar_measurement_single_channel.get())
             )
         self.button_measurement_VPP= ttk.Button(
             master= self.frame_measurement_top_right, text= 'VPP', padding= 2,
             style= 'HeightTwo.TButton',
-            command= lambda: mxr.call_measurement_VPP(channel= self.strvar_measurement_single_channel.get())
+            command= lambda: mxr.call_measurement_VPP(channel= self.intvar_measurement_single_channel.get())
             )
         self.button_measurement_Vmax= ttk.Button(
             master= self.frame_measurement_top_right, text= 'Vmax', padding= 2,
             style= 'HeightTwo.TButton',
-            command= lambda: mxr.call_measurement_VMAX(channel= self.strvar_measurement_single_channel.get())
+            command= lambda: mxr.call_measurement_VMAX(channel= self.intvar_measurement_single_channel.get())
             )
         self.button_measurement_Vmin= ttk.Button(
             master= self.frame_measurement_top_right, text= 'Vmin', padding= 2,
             style= 'HeightTwo.TButton',
-            command= lambda: mxr.call_measurement_VMIN(channel= self.strvar_measurement_single_channel.get())
+            command= lambda: mxr.call_measurement_VMIN(channel= self.intvar_measurement_single_channel.get())
             )
 
         self.label_delta_setting= ttk.Label(
@@ -149,25 +151,25 @@ class MeasurementLabelFrame(ttk.LabelFrame):
         self.label_delta_channel= ttk.Label(
             master= self.frame_measurement_base_middle, text= 'Channel', style= 'Panel.TLabel',
             ) 
-        self.strvar_delta_channel_start= tk.StringVar()
+        self.intvar_delta_channel_start= tk.IntVar()
         self.combobox_delta_channel_start= ttk.Combobox(
-            master= self.frame_measurement_base_middle, textvariable= self.strvar_delta_channel_start, 
+            master= self.frame_measurement_base_middle, textvariable= self.intvar_delta_channel_start, 
             style= 'TCombobox', justify= 'center', 
-            values= ['1', '2', '3', '4']
+            values= [1, 2, 3, 4]
             )
         self.label_delta_channel_arrow= ttk.Label(
             master= self.frame_measurement_base_middle, text= '↓', style= 'Panel.TLabel',
             ) 
-        self.strvar_delta_channel_stop= tk.StringVar()
+        self.intvar_delta_channel_stop= tk.IntVar()
         self.combobox_delta_channel_stop= ttk.Combobox(
-            master= self.frame_measurement_base_middle, textvariable= self.strvar_delta_channel_stop, 
+            master= self.frame_measurement_base_middle, textvariable= self.intvar_delta_channel_stop, 
             style= 'TCombobox', justify= 'center', 
-            values= ['1', '2', '3', '4']
+            values= [1, 2, 3, 4]
             )
         self.button_deita_channel_switch= ttk.Button(
             master= self.frame_measurement_base_middle, text= 'Switch', padding= 1,
             style= 'HeightOne.TButton',
-            command= lambda: utils.switch_string(var_1= self.strvar_delta_channel_start, var_2= self.strvar_delta_channel_stop)
+            command= lambda: utils.switch_string(var_1= self.intvar_delta_channel_start, var_2= self.intvar_delta_channel_stop)
             )
         self.label_delta_transition= ttk.Label(
             master= self.frame_measurement_base_middle, text= 'Transition', style= 'Panel.TLabel',
@@ -241,13 +243,13 @@ class MeasurementLabelFrame(ttk.LabelFrame):
             command= lambda: mxr.call_measurement_delta_time(
                 is_double_channel= self.intvar_measurement_channel.get(), 
                 delta_start= {
-                    'channel': self.strvar_delta_channel_start.get(), 
+                    'channel': self.intvar_delta_channel_start.get(), 
                     'transition': self.strvar_delta_transition_start.get(), 
                     'number': self.intvar_delta_edgenum_start.get(), 
                     'position': self.strvar_delta_position_start.get(), 
                 }, 
                 delta_stop= {
-                    'channel': self.strvar_delta_channel_stop.get(), 
+                    'channel': self.intvar_delta_channel_stop.get(), 
                     'transition': self.strvar_delta_transition_stop.get(), 
                     'number': self.intvar_delta_edgenum_stop.get(), 
                     'position': self.strvar_delta_position_stop.get(), 
@@ -372,16 +374,16 @@ class MeasurementLabelFrame(ttk.LabelFrame):
         ## settings  ==============================================================================================================================================
         settings.apply('Channel', {
             'ChannelTypeChoice': self.intvar_measurement_channel, 
-            'ChannelSingle': self.strvar_measurement_single_channel, 
+            'ChannelSingle': self.intvar_measurement_single_channel, 
         })
         settings.apply('Delta_Setup_Config', {
             'IsDeltaChannelName': self.boolvar_modify_delta_name, 
             'DeltaChannelName': self.strvar_modify_delta_name, 
-            'DeltaStartChannel': self.strvar_delta_channel_start, 
+            'DeltaStartChannel': self.intvar_delta_channel_start, 
             'DeltaStartEdge': self.strvar_delta_transition_start, 
             'DeltaStartNum': self.intvar_delta_edgenum_start, 
             'DeltaStartPosition': self.strvar_delta_position_start, 
-            'DeltaStopChannel': self.strvar_delta_channel_stop, 
+            'DeltaStopChannel': self.intvar_delta_channel_stop, 
             'DeltaStopEdge': self.strvar_delta_transition_stop, 
             'DeltaStopNum': self.intvar_delta_edgenum_stop, 
             'DeltaStopPosition': self.strvar_delta_position_stop, 
@@ -389,5 +391,17 @@ class MeasurementLabelFrame(ttk.LabelFrame):
             ###########################
 
         ## settings  ==============================================================================================================================================
+    # def show_results_window(self):
+    #     ResultsWindow(self.master, self.mxr)
+
     def show_results_window(self):
-        ResultsWindow(self.master, self.mxr)
+        # 如果舊視窗還存在，先關閉
+        if self.results_window is not None:
+            try:
+                if self.results_window.window.winfo_exists():
+                    self.results_window.window.destroy()
+            except tk.TclError:
+                pass
+
+        # 建立新的結果視窗
+        self.results_window = ResultsWindow(self.master, self.mxr)
