@@ -3,10 +3,10 @@ from tkinter import ttk
 import utils
 
 class LoadSetupLabelFrame(ttk.LabelFrame):
-    def __init__(self, master, root, settings, mxr):
+    def __init__(self, master, frame, settings, mxr):
         super().__init__(master, text= 'Load Setup File', style= 'Panel.TLabelframe',)
 
-        self.root = root
+        self.frame = frame
 
         self.frame_load_setup_1= tk.Frame(master= self, background= "#002329")
         self.frame_load_setup_2= tk.Frame(master= self, background= "#002329")
@@ -59,7 +59,7 @@ class LoadSetupLabelFrame(ttk.LabelFrame):
             master= self.frame_load_setup_2, text= 'Load', padding= 1,
             style= 'HeightOne.TButton',
             command= lambda: mxr.load_setup(
-                root= self.root, 
+                frame= self.frame, 
                 user_choice= self.intvar_load_setup_call_file_type.get(), 
                 location_choice= self.intvar_load_setup_loadlocation.get(), 
                 server_code= self.strvar_load_setup_location_server.get(), 
@@ -85,23 +85,23 @@ class LoadSetupLabelFrame(ttk.LabelFrame):
         self.strvar_load_setup_standard_interface= tk.StringVar()
         self.combobox_load_setup_standard_interface= ttk.Combobox(
             master= self.frame_load_setup_4, textvariable= self.strvar_load_setup_standard_interface, 
-            style= 'TCombobox', justify= 'center', )
+            style= 'TCombobox', justify= 'center', state="readonly")
         
         self.strvar_load_setup_standard_subfolder= tk.StringVar()
         self.combobox_load_setup_standard_subfolder= ttk.Combobox(
             master= self.frame_load_setup_4, textvariable= self.strvar_load_setup_standard_subfolder, 
-            style= 'TCombobox', justify= 'center')
+            style= 'TCombobox', justify= 'center', state="readonly")
 
         self.strvar_load_setup_standard_files= tk.StringVar()
         self.combobox_load_setup_standard_files= ttk.Combobox(
             master= self.frame_load_setup_4, textvariable= self.strvar_load_setup_standard_files, 
-            style= 'TCombobox', justify= 'center')
+            style= 'TCombobox', justify= 'center', state="readonly")
 
         self.button_load_setup_standard_load= ttk.Button(
             master= self.frame_load_setup_4, text= 'Load', padding= 1,
             style= 'HeightOne.TButton',
             command= lambda: mxr.load_setup(
-                root= self.root, 
+                frame= self.frame, 
                 user_choice= self.intvar_load_setup_call_file_type.get(), 
                 location_choice= self.intvar_load_setup_loadlocation.get(), 
                 server_code= self.strvar_load_setup_location_server.get(), 
@@ -208,9 +208,6 @@ class LoadSetupLabelFrame(ttk.LabelFrame):
             self.button_load_setup_user_defined_load,
         ]
         standard_list= [
-            # self.checkbutton_modify_label, 
-            # self.checkbutton_modify_timebase, 
-            # self.checkbutton_modify_voltage, 
             self.combobox_load_setup_standard_interface, 
             self.combobox_load_setup_standard_subfolder, 
             self.combobox_load_setup_standard_files, 
@@ -235,13 +232,44 @@ class LoadSetupLabelFrame(ttk.LabelFrame):
             var_radiobutton_location_server= self.intvar_load_setup_loadlocation, 
             user_defined_list= user_defined_list, standard_list= standard_list
             ))
-        interface_options = utils.search_every_interface()
-        self.combobox_load_setup_standard_interface.config(values= interface_options)
-        
-        sub_options = utils.search_every_sub(interface= self.strvar_load_setup_standard_interface.get())
-        self.combobox_load_setup_standard_subfolder.config(values= sub_options)
-
-        setupfiles_options = utils.search_every_setupfiles(interface= self.strvar_load_setup_standard_interface.get(), sub= self.strvar_load_setup_standard_subfolder.get())
-        self.combobox_load_setup_standard_subfolder.config(values= setupfiles_options)
 
         utils.move_mouse_entry_end(entry= self.entry_load_setup_user_defined_folder)
+
+        ## 綁定選擇事件  ==============================================================================================================================================
+        self.strvar_load_setup_standard_interface.set('')
+        self.strvar_load_setup_standard_subfolder.set('')
+        self.strvar_load_setup_standard_files.set('')
+        
+        self.combobox_load_setup_standard_interface.bind(
+            "<<ComboboxSelected>>",
+            self.on_interface_selected
+        )
+        self.combobox_load_setup_standard_subfolder.bind(
+            "<<ComboboxSelected>>",
+            self.on_subfolder_selected
+        )
+
+        # 載入第一個 Combobox 的選項
+        self.combobox_load_setup_standard_interface["values"] = (
+            utils.search_every_interface()
+        )
+
+    def on_interface_selected(self, event=None):
+        interface = self.strvar_load_setup_standard_interface.get()
+
+        # 更換第一層資料夾時，清空下層選擇
+        self.strvar_load_setup_standard_subfolder.set("")
+        self.strvar_load_setup_user_defined_filename.set("")
+        self.combobox_load_setup_standard_files["values"] = ()
+
+        sub_options = utils.search_every_sub(interface)
+        self.combobox_load_setup_standard_subfolder["values"] = sub_options
+
+    def on_subfolder_selected(self, event=None):
+        interface = self.strvar_load_setup_standard_interface.get()
+        sub = self.strvar_load_setup_standard_subfolder.get()
+
+        self.strvar_load_setup_standard_files.set("")
+
+        setupfiles_options = utils.search_every_setupfiles(interface, sub)
+        self.combobox_load_setup_standard_files["values"] = setupfiles_options

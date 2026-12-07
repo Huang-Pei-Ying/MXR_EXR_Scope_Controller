@@ -582,9 +582,9 @@ def main_window(scope_ip):
         saveimage_frame= SaveImageLabelFrame(master= frame_right_bottom_left, settings= settings, mxr= mxr)
         saveothers_frame= SaveOthersLabelFrame(master= frame_right_bottom_right, settings= settings, mxr= mxr)
         loadwmemory_frame= LoadWmemoryLabelFrame(master= frame_right_bottom_right, settings= settings, mxr= mxr)
-        loadsetup_frame= LoadSetupLabelFrame(master= frame_right_bottom_right, root= window, settings= settings, mxr= mxr)
-        channel_frame = ChannelLabelFrame(master= frame_left, frame= labelname_frame, settings= settings, mxr= mxr)
 
+        channel_frame = ChannelLabelFrame(master= frame_left, frame= labelname_frame, settings= settings, mxr= mxr)
+        loadsetup_frame= LoadSetupLabelFrame(master= frame_right_bottom_right, frame= labelname_frame, settings= settings, mxr= mxr)
         ################################################
         # Weight  ==============================================================================================================================================
         frame_left.rowconfigure(0, weight= 4, uniform= 'row')  # scale/offset/trigger

@@ -57,6 +57,7 @@ class SaveOthersLabelFrame(ttk.LabelFrame):
             style= 'HeightOne.TButton',
             command= lambda: mxr.save_scope_file(
                 location_choice= self.intvar_save_others_savelocation.get(), 
+                server_code= self.strvar_save_others_server_segment.get(), 
                 folder_path= self.strvar_save_others_scopefolder.get(), 
                 channel= self.strvar_save_others_channel.get(), 
                 ext_type= self.intvar_save_others_filetype.get(),
@@ -90,23 +91,23 @@ class SaveOthersLabelFrame(ttk.LabelFrame):
         self.frame_save_others_top.grid(row= 0, column= 0, padx= 2, pady= 2, sticky= 'nesw')
         self.frame_save_others_base.grid(row= 1, column= 0, padx= 2, pady= 2, sticky= 'nesw')
 
-        self.radiobutton_save_others_scopedesktop.grid(row= 0, column= 0, padx= 2, pady= 10, sticky= 'nesw')
-        self.radiobutton_save_others_server.grid(row= 0, column= 1, padx= 2, pady= 10, sticky= 'nesw')
-        self.combobox_save_others_server_segment.grid(row= 0, column= 2, padx= 10, pady= 10, sticky= 'nesw')
+        self.radiobutton_save_others_scopedesktop.grid(row= 0, column= 0, padx= 2, pady= 8, sticky= 'nesw')
+        self.radiobutton_save_others_server.grid(row= 0, column= 1, padx= 2, pady= 8, sticky= 'nesw')
+        self.combobox_save_others_server_segment.grid(row= 0, column= 2, padx= 10, pady= 8, sticky= 'nesw')
 
-        self.radiobutton_save_others_wfmfile.grid(row= 1, column= 0, padx= 2, pady= 10, sticky= 'nesw')
-        self.radiobutton_save_others_setupfile.grid(row= 1, column= 1, padx= 2, pady= 10, sticky= 'nesw', columnspan= 2)
+        self.radiobutton_save_others_wfmfile.grid(row= 1, column= 0, padx= 2, pady= 8, sticky= 'nesw')
+        self.radiobutton_save_others_setupfile.grid(row= 1, column= 1, padx= 2, pady= 8, sticky= 'nesw', columnspan= 2)
 
-        self.label_save_others_scopefolder.grid(row= 0, column= 0, padx= 5, pady= 10, sticky= 'nesw')
-        self.entry_save_others_scopefolder.grid(row= 0, column= 1, padx= 5, pady= 10, sticky= 'nesw', columnspan= 3)
-        self.button_save_others_browse_scopefolder.grid(row= 0, column= 4, padx= 5, pady= 10, sticky= 'nesw')
+        self.label_save_others_scopefolder.grid(row= 0, column= 0, padx= 5, pady= 8, sticky= 'nesw')
+        self.entry_save_others_scopefolder.grid(row= 0, column= 1, padx= 5, pady= 8, sticky= 'nesw', columnspan= 3)
+        self.button_save_others_browse_scopefolder.grid(row= 0, column= 4, padx= 5, pady= 8, sticky= 'nesw')
 
-        self.label_save_others_channel.grid(row= 1, column= 0, padx= 5, pady= 10, sticky= 'nesw')
-        self.combobox_save_others_channel.grid(row= 1, column= 1, padx= 5, pady= 10, sticky= 'nesw')
+        self.label_save_others_channel.grid(row= 1, column= 0, padx= 5, pady= 8, sticky= 'nesw')
+        self.combobox_save_others_channel.grid(row= 1, column= 1, padx= 5, pady= 8, sticky= 'nesw')
         
-        self.label_save_others_filename.grid(row= 1, column= 2, padx= 5, pady= 10, sticky= 'nesw')
-        self.entry_save_others_filename.grid(row= 1, column= 3, padx= 5, pady= 10, sticky= 'nesw')
-        self.button_save_others_filename_save.grid(row= 1, column= 4, padx= 5, pady= 10, sticky= 'nesw')
+        self.label_save_others_filename.grid(row= 1, column= 2, padx= 5, pady= 8, sticky= 'nesw')
+        self.entry_save_others_filename.grid(row= 1, column= 3, padx= 5, pady= 8, sticky= 'nesw')
+        self.button_save_others_filename_save.grid(row= 1, column= 4, padx= 5, pady= 8, sticky= 'nesw')
         ###########################
 
         ## settings  ==============================================================================================================================================
@@ -126,3 +127,26 @@ class SaveOthersLabelFrame(ttk.LabelFrame):
 
         ## else  ==============================================================================================================================================
         utils.move_mouse_entry_end(entry= self.entry_save_others_scopefolder)
+
+        utils.block_by_choice_savesetup(
+            var_value= self.intvar_save_others_filetype.get(), 
+            non_used_list= [
+                self.label_save_others_channel, 
+                self.combobox_save_others_channel
+            ],
+            )            
+        
+        self.radiobutton_save_others_wfmfile.config(command= lambda: utils.block_by_choice_savesetup(
+            var_value= self.intvar_save_others_filetype.get(), 
+            non_used_list= [
+                self.label_save_others_channel, 
+                self.combobox_save_others_channel
+            ],
+            ))
+        self.radiobutton_save_others_setupfile.config(command= lambda: utils.block_by_choice_savesetup(
+            var_value= self.intvar_save_others_filetype.get(), 
+            non_used_list= [
+                self.label_save_others_channel, 
+                self.combobox_save_others_channel
+            ],
+            ))

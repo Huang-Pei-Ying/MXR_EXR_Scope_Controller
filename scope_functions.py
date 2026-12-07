@@ -23,6 +23,14 @@ class MXR:
             time.sleep(0.1)
             self.inst.write(f':ANALyze:AEDGes 0')
             time.sleep(0.05)
+            self.label_channel_1_count = 0
+            self.label_channel_2_count = 0
+            self.label_channel_3_count = 0
+            self.label_channel_4_count = 0
+            self.label_wmemory_1_count = 0
+            self.label_wmemory_2_count = 0
+            self.label_wmemory_3_count = 0
+            self.label_wmemory_4_count = 0
 
         except Exception as e:
             raise ConnectionError(
@@ -54,12 +62,12 @@ class MXR:
 
             if channel < 5:
                 if content == '':
-                    self.inst.write(f':CHANnel{channel}:LABel "{channel}"')
+                    self.inst.write(f':CHANnel{channel}:LABel ""')
                 else:    
                     self.inst.write(f':CHANnel{channel}:LABel "{content}"')
             else:
                 if content == '':
-                    self.inst.write(f':WMEMory{channel-4}:LABel "m{channel-4}"')
+                    self.inst.write(f':WMEMory{channel-4}:LABel ""')
                 else:    
                     self.inst.write(f':WMEMory{channel-4}:LABel "{content}"')
 
@@ -331,12 +339,15 @@ class MXR:
     def delete_labelname(self, label_type, channel):
         
         if label_type == 0: # label
-            # self.inst.write(f':DISPlay:LABel OFF')
+            if channel < 5:
+                self.inst.write(f':CHANnel{channel}:LABel ""')
+            else: 
+                self.inst.write(f':WMEMory{channel-4}:LABel ""')
             time.sleep(0.05)
         else: # bookmark
             self.inst.write(f':DISPlay:BOOKmark{channel}:DELete')
             time.sleep(0.05)
-            
+        
     def display_channel(self, channel):
         res= self.inst.query(f':CHANnel{channel}:DISPlay?')
         time.sleep(0.05)
@@ -444,7 +455,7 @@ class MXR:
 
         return display_dict
 
-    def load_setup(self, root, user_choice: int, location_choice: int, server_code: str, interface: str, sub: str, folder_path: str, setup_name: str, is_keep_timebase: bool, is_keep_voltage: bool, is_keep_labelname: bool):
+    def load_setup(self, frame, user_choice: int, location_choice: int, server_code: str, interface: str, sub: str, folder_path: str, setup_name: str, is_keep_timebase: bool, is_keep_voltage: bool, is_keep_labelname: bool):
         
         if user_choice == 0:  # User defined
             if location_choice == 1: # Server
@@ -531,8 +542,8 @@ class MXR:
             # self.set_general_threshold(g_top= g_top, g_middle= g_middle, g_base= g_base, g_top_percent= g_top_percent, g_middle_percent= g_middle_percent, g_base_percent= g_base_percent)
             # self.set_risefall_threshold(rf_top= rf_top, rf_base= rf_base, rf_top_percent= rf_top_percent, rf_base_percent= rf_base_percent)
 
-        label_type= root.labelnameframe.LabelNameLabelFrame.get_value()[0]
-        label_content= root.labelnameframe.LabelNameLabelFrame.get_value()[1]
+        label_type= frame.get_value()[0]
+        label_content= frame.get_value()[1]
         if is_keep_labelname == True:
             # 依照GUI的label
             for i in range(8):
@@ -554,9 +565,9 @@ class MXR:
         self.inst.write(f':DISPlay:SCOLor WMEMory4,94,100,100')
         time.sleep(0.05)
         
-        if location_choice == 1:
+        if location_choice == 1: # Server
             total_folder_path = f"{server_code}:" + folder_path[2:]
-        else:
+        else: # Scope Desktop
             total_folder_path = f"C:/Users/Administrator/Desktop/{folder_path}"
 
         self.inst.write(f':DISK:LOAD "{total_folder_path}/{wme_name}.h5",WMEMory{channel},OFF')
@@ -585,7 +596,7 @@ class MXR:
         is_save= utils.asking_is_folder_exist(folder_path= pc_folder_path)
         if not is_save:
             return
-        is_save= utils.asking_is_cover_imgfile(folder_path= pc_folder_path, img_name= img_name)   
+        is_save= utils.asking_is_cover_file(folder_path= pc_folder_path, img_name= img_name.split('.')[0], ext= 'png')   
         if not is_save:
             return
 
@@ -683,7 +694,7 @@ class MXR:
         with open(f"{pc_folder}/{file_name}.{ext}", 'wb') as f:
             f.write(data)
 
-    def save_scope_file(self, location_choice: int, folder_path: str, channel: str, ext_type: int, current_file_name: str):
+    def save_scope_file(self, location_choice: int, server_code: str, folder_path: str, channel: str, ext_type: int, current_file_name: str):
         # 清空狀態
         self.inst.write('*CLS')
         time.sleep(0.05)
@@ -696,7 +707,8 @@ class MXR:
             # 0 No error
 
         if location_choice == 1: # Server
-            folder_total_path = folder_path
+            path = fr'{folder_path}'
+            folder_total_path= f"{server_code}:" + path[2:]
         else: # Scope
             folder_total_path = f"C:/Users/Administrator/Desktop/{folder_path}"
 
@@ -707,6 +719,7 @@ class MXR:
         time.sleep(0.05)
         # print(error_messenge)
         if error_messenge == '-256\n' or error_messenge == '113\n' or error_messenge == '-257\n':
+            # res= utils.asking_is_folder_exist(folder_path= folder_total_path)
             res= utils.asking_window(content= '資料夾不存在，是否新增？')
             if not res:
                 return
@@ -1027,7 +1040,10 @@ class MXR:
 
     def call_channel_and_label(self, frame, change_channel: int):
         
-        res= self.display_channel(channel= change_channel)
+        if change_channel < 5:
+            res= self.display_channel(channel= change_channel)
+        else:
+            res= self.display_wmemory(wmemory= change_channel)
         
         time.sleep(0.05)
 
@@ -1178,4 +1194,24 @@ class MXR:
         else:
             # 如果指数不在指定的范围内，返回原始文本
             return f"{base} V"
+
+    def call_or_delete_label(self, label_type: int, channel: int, content: str):
+                
+        if 1 <= channel <= 4:
+            attr_name = f"label_channel_{channel}_count"
+        elif 5 <= channel <= 8:
+            wmemory_number = channel - 4
+            attr_name = f"label_wmemory_{wmemory_number}_count"
+        else:
+            raise ValueError(f"不支援的 channel 編號：{channel}")
+
+        # 取得該按鈕自己的計數器，並加 1
+        count = getattr(self, attr_name) + 1
+        setattr(self, attr_name, count)       
+        # print(count) 
+
+        if count % 2 == 0:
+            self.delete_labelname(label_type= label_type, channel= channel)
+        else:
+            self.add_labelname(label_type= label_type, channel= channel, content= content)
 

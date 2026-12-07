@@ -48,8 +48,8 @@ def switch_string(var_1, var_2):
 def clear(string):
     string.set('')
 
-def asking_is_cover_imgfile(folder_path, img_name):
-    if os.path.exists(f"{folder_path}/{img_name}.png"):
+def asking_is_cover_file(folder_path, file_name, ext):
+    if os.path.exists(f"{folder_path}/{file_name}.{ext}"):
         res= asking_window(content= '檔案已經存在，是否覆蓋？')
         if not res: 
             return False
@@ -64,7 +64,7 @@ def asking_is_folder_exist(folder_path):
         if not res: 
             return False
         else:
-            os.mkdir(folder_path) 
+            os.makedirs(folder_path) 
             return True
     else:
         return True
@@ -81,6 +81,8 @@ def asking_window(content: str):
         messagebox.showinfo("Warning", f'檔案未儲存')
         # print("檔案未保存。")
         return False
+    else:
+        return True
 
 def switch_button_state(button_list: list):
     for button in button_list:
@@ -88,6 +90,29 @@ def switch_button_state(button_list: list):
             button.config(state="disabled")
         else:
             button.config(state="normal")
+
+def block_by_choice(var_value, radiobutton_location_scope, var_radiobutton_location_server, user_defined_list, standard_list):
+    if var_value == 0: # User defined
+        radiobutton_location_scope.configure(state= 'normal')
+        for i in standard_list:
+            i.config(state= 'disabled')
+        for j in user_defined_list:
+            j.config(state= 'normal')
+    else: # Standard
+        radiobutton_location_scope.configure(state= 'disabled')
+        var_radiobutton_location_server.set(value= 1)
+        for i in user_defined_list:
+            i.config(state= 'disabled')
+        for j in standard_list:
+            j.config(state= 'normal')
+
+def block_by_choice_savesetup(var_value: int, non_used_list: list):
+    if var_value == 1:
+        for i in non_used_list:
+            i.configure(state= 'disabled')
+    else:
+        for i in non_used_list:
+            i.configure(state= 'normal')
 
 ### 調整顏色密度
 def on_mouse_wheel(event, entry):
@@ -158,55 +183,45 @@ def set_to_fixty(entry, mxr):
 #####################################
 
 ### 呼叫設定檔
-def block_by_choice(var_value, radiobutton_location_scope, var_radiobutton_location_server, user_defined_list, standard_list):
-    if var_value == 0: # User defined
-        radiobutton_location_scope.configure(state= 'normal')
-        for i in standard_list:
-            i.config(state= 'disabled')
-        for j in user_defined_list:
-            j.config(state= 'normal')
-    else: # Standard
-        radiobutton_location_scope.configure(state= 'disabled')
-        var_radiobutton_location_server.set(value= 1)
-        for i in user_defined_list:
-            i.config(state= 'disabled')
-        for j in standard_list:
-            j.config(state= 'normal')
+BASE_PATH = Path(__file__).resolve().parent / "Setup_Files_Collection"
 
 def search_every_interface():
-    # 讀取選項清單
-    folders_path = Path(__file__).resolve().parent / "Setup_Files_Collection"
+    """取得 Setup_Files_Collection 第一層子資料夾"""
+    if not BASE_PATH.is_dir():
+        return []
 
-    # 只取第一層子資料夾名稱
-    interface_options = sorted(
+    return sorted(
         folder.name
-        for folder in folders_path.iterdir()
+        for folder in BASE_PATH.iterdir()
         if folder.is_dir()
     )
-    return interface_options
+
+
 
 def search_every_sub(interface):
-    # 讀取選項清單
-    folders_path = Path(__file__).resolve().parent / f"Setup_Files_Collection/{interface}"
+    """取得指定第一層資料夾中的子資料夾"""
+    folder_path = BASE_PATH / interface
 
-    # 只取第2層子資料夾名稱
-    sub_options = sorted(
+    if not folder_path.is_dir():
+        return []
+
+    return sorted(
         folder.name
-        for folder in folders_path.iterdir()
+        for folder in folder_path.iterdir()
         if folder.is_dir()
     )
-    return sub_options
 
 def search_every_setupfiles(interface, sub):
-    # 讀取選項清單
-    folders_path = Path(__file__).resolve().parent / f"Setup_Files_Collection/{interface}/{sub}"
+    """取得指定第二層資料夾中的檔案"""
+    folder_path = BASE_PATH / interface / sub
 
-    # 只取檔案名稱
-    setupfiles_options = sorted(
-        folder.name
-        for folder in folders_path.iterdir()
-        if folder.is_file()
+    if not folder_path.is_dir():
+        return []
+
+    return sorted(
+        file.stem
+        for file in folder_path.iterdir()
+        if file.is_file()
     )
-    return setupfiles_options
 
 #####################################

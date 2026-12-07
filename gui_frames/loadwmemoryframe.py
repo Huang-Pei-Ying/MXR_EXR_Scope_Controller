@@ -63,7 +63,7 @@ class LoadWmemoryLabelFrame(ttk.LabelFrame):
                 server_code= self.strvar_load_waveform_server_segment.get(), 
                 folder_path= self.strvar_load_waveform_scopefolder.get(), 
                 channel= self.strvar_load_waveform_wmemory.get(), 
-                wme_name= self.strvar_load_waveform_wmemory.get()
+                wme_name= self.strvar_load_waveform_filename.get()
             ))
         self.button_load_waveform_filename_clear= ttk.Button(
             master= self.frame_load_waveform_base, text= 'Clear', padding= 1,
@@ -97,21 +97,21 @@ class LoadWmemoryLabelFrame(ttk.LabelFrame):
         self.frame_load_waveform_top.grid(row= 0, column= 0, padx= 2, pady= 2, sticky= 'nesw')
         self.frame_load_waveform_base.grid(row= 1, column= 0, padx= 2, pady= 2, sticky= 'nesw')
 
-        self.radiobutton_load_waveform_scopedesktop.grid(row= 0, column= 0, padx= 2, pady= 7, sticky= 'nesw')
-        self.radiobutton_load_waveform_server.grid(row= 0, column= 1, padx= 2, pady= 7, sticky= 'nesw')
-        self.combobox_load_waveform_server_segment.grid(row= 0, column= 2, padx= 2, pady= 7, sticky= 'nesw')
+        self.radiobutton_load_waveform_scopedesktop.grid(row= 0, column= 0, padx= 2, pady= 6, sticky= 'nesw')
+        self.radiobutton_load_waveform_server.grid(row= 0, column= 1, padx= 2, pady= 6, sticky= 'nesw')
+        self.combobox_load_waveform_server_segment.grid(row= 0, column= 2, padx= 2, pady= 6, sticky= 'nesw')
 
-        self.label_load_waveform_scopefolder.grid(row= 0, column= 0, padx= 2, pady= 7, sticky= 'nesw')
-        self.entry_load_waveform_scopefolder.grid(row= 0, column= 1, padx= 2, pady= 7, sticky= 'nesw', columnspan= 3)
+        self.label_load_waveform_scopefolder.grid(row= 0, column= 0, padx= 2, pady= 6, sticky= 'nesw')
+        self.entry_load_waveform_scopefolder.grid(row= 0, column= 1, padx= 2, pady= 6, sticky= 'nesw', columnspan= 3)
         self.button_load_waveform_browse_scopefolder.grid(row= 0, column= 4, padx= 2, pady= 6, sticky= 'nesw', columnspan= 2)
 
-        self.label_load_waveform_wmemory.grid(row= 1, column= 0, padx= 2, pady= 7, sticky= 'nesw')
-        self.combobox_load_waveform_wmemory.grid(row= 1, column= 1, padx= 2, pady= 7, sticky= 'nesw')
+        self.label_load_waveform_wmemory.grid(row= 1, column= 0, padx= 2, pady= 6, sticky= 'nesw')
+        self.combobox_load_waveform_wmemory.grid(row= 1, column= 1, padx= 2, pady= 6, sticky= 'nesw')
         
-        self.label_load_waveform_filename.grid(row= 1, column= 2, padx= 2, pady= 7, sticky= 'nesw')
-        self.entry_load_waveform_filename.grid(row= 1, column= 3, padx= 2, pady= 7, sticky= 'nesww')
-        self.button_load_waveform_filename_load.grid(row= 1, column= 4, padx= 2, pady= 7, sticky= 'nesw')
-        self.button_load_waveform_filename_clear.grid(row= 1, column= 5, padx= 2, pady= 7, sticky= 'nesw')
+        self.label_load_waveform_filename.grid(row= 1, column= 2, padx= 2, pady= 6, sticky= 'nesw')
+        self.entry_load_waveform_filename.grid(row= 1, column= 3, padx= 2, pady= 6, sticky= 'nesww')
+        self.button_load_waveform_filename_load.grid(row= 1, column= 4, padx= 2, pady= 6, sticky= 'nesw')
+        self.button_load_waveform_filename_clear.grid(row= 1, column= 5, padx= 2, pady= 6, sticky= 'nesw')
 
         ###########################
 
