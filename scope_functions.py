@@ -9,6 +9,7 @@ import re
 import random
 import string
 import utils
+from pathlib import Path
 
 
 class MXR:
@@ -596,7 +597,7 @@ class MXR:
         is_save= utils.asking_is_folder_exist(folder_path= pc_folder_path)
         if not is_save:
             return
-        is_save= utils.asking_is_cover_file(folder_path= pc_folder_path, img_name= img_name.split('.')[0], ext= 'png')   
+        is_save= utils.asking_is_cover_file(folder_path= pc_folder_path, file_name= img_name.split('.')[0], ext= 'png')   
         if not is_save:
             return
 
@@ -611,6 +612,11 @@ class MXR:
         f_img.close()
 
         utils.rgba_to_rgb_composite(f"{temp_folder}/{temp_img_name}.png", f"{pc_folder_path}/{img_name}.png", background=(0,0,0))
+
+        # 刪除暫存圖片
+        file_path= Path(f"{temp_folder}/{temp_img_name}.png")
+        file_path.unlink()
+        time.sleep(0.05)
 
     def save_pc_waveform(self, folder, pc_folder, file_name):            
 
