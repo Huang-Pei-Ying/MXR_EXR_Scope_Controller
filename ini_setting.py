@@ -1,5 +1,6 @@
 import configparser
 from pathlib import Path
+import re
 
 
 class Settings:
@@ -30,7 +31,7 @@ class Settings:
         if config_file is None:
             config_file = (
                 Path(__file__).resolve().parent
-                / "InitConfig_setup_new.ini"
+                / "InitConfig_setup.ini"
             )
         
         self.config_file = Path(config_file)
@@ -44,6 +45,7 @@ class Settings:
 
         # 記錄各 Frame 傳入的 Tkinter 變數，供 save() 使用
         self.variables = {}
+        self._load_scope_ips()
 
         # 讀取 Combobox 選項與目前選取值
         self.combo_options = {}
@@ -176,3 +178,121 @@ class Settings:
     def get_options(self, section, key):
         text = self.config.get(section, key, fallback="")
         return [line.strip() for line in text.splitlines() if line.strip()]
+    
+    def _load_scope_ips(self):
+        """從 [Scope_IPs] 讀取 IP_0、IP_1..."""
+        self._ensure_section("Scope_IPs")
+
+        entries = []
+
+        for key, value in self.config.items("Scope_IPs", raw=True):
+            match = re.fullmatch(r"IP_(\d+)", key)
+            if match:
+                entries.append((int(match.group(1)), value))
+
+        # 依照 IP_0、IP_1... 的編號排序
+        entries.sort(key=lambda item: item[0])
+        self.scope_ips = [value for _, value in entries]
+
+
+    def _save_scope_ips(self):
+        """將目前的 Scope IP 清單以連續編號寫回 INI。"""
+        self._ensure_section("Scope_IPs")
+
+        # 先移除舊的 IP_n 項目，避免刪除後留下舊資料
+        old_keys = [
+            key
+            for key in self.config["Scope_IPs"]
+            if re.fullmatch(r"IP_\d+", key)
+        ]
+
+        for key in old_keys:
+            self.config.remove_option("Scope_IPs", key)
+
+        # 重新編為 IP_0、IP_1...
+        for index, ip in enumerate(self.scope_ips):
+            self.config.set("Scope_IPs", f"IP_{index}", ip)
+
+        self._write_config()
+
+
+    def setup_scope_ip_combobox(self, combobox, ip_var):
+        """設定 Scope IP 下拉選單，支援 Enter 新增、Delete 刪除。"""
+        combobox["values"] = self.scope_ips
+
+        combobox.bind(
+            "<Return>",
+            lambda event: self._add_scope_ip_from_widget(combobox, ip_var),
+        )
+        combobox.bind(
+            "<Delete>",
+            lambda event: self._delete_scope_ip_from_widget(combobox, ip_var),
+        )
+
+
+    def _add_scope_ip_from_widget(self, combobox, ip_var):
+        ip = ip_var.get().strip()
+
+        if not ip:
+            return "break"
+
+        if ip not in self.scope_ips:
+            self.scope_ips.append(ip)
+            self._save_scope_ips()
+
+        combobox["values"] = self.scope_ips
+        ip_var.set(ip)
+        return "break"
+
+
+    def _delete_scope_ip_from_widget(self, combobox, ip_var):
+        ip = ip_var.get().strip()
+
+        if ip in self.scope_ips:
+            self.scope_ips.remove(ip)
+            self._save_scope_ips()
+
+        combobox["values"] = self.scope_ips
+        ip_var.set("")
+        return "break"
+
+
+    def add_scope_ip(self, ip_var, combobox=None):
+        """供 OK 按鈕呼叫的新增方法。"""
+        ip = ip_var.get().strip()
+
+        if not ip:
+            return
+
+        if ip not in self.scope_ips:
+            self.scope_ips.append(ip)
+            self._save_scope_ips()
+
+        if combobox is not None:
+            combobox["values"] = self.scope_ips
+
+        ip_var.set(ip)
+
+
+    def add_scope_ip_value(self, ip):
+        """若 IP 尚未存在，就加入清單並寫回 INI。"""
+        ip = ip.strip()
+
+        if ip and ip not in self.scope_ips:
+            self.scope_ips.append(ip)
+            self._save_scope_ips()
+
+        return self.scope_ips
+
+    def delete_scope_ip(self, ip_var, combobox=None):
+        """供按鈕呼叫的刪除方法。"""
+        ip = ip_var.get().strip()
+
+        if ip in self.scope_ips:
+            self.scope_ips.remove(ip)
+            self._save_scope_ips()
+
+        if combobox is not None:
+            combobox["values"] = self.scope_ips
+
+        ip_var.set("")

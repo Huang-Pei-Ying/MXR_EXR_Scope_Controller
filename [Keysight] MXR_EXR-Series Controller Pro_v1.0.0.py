@@ -1,6 +1,5 @@
 import tkinter as tk
 from tkinter import messagebox, ttk
-import configparser
 import os
 import sys
 import ctypes
@@ -127,30 +126,16 @@ def choose_available_font(root, preferred_list, fallback="TkDefaultFont"):
     return fallback
 
 # 第一個視窗取得scope id並開啟主視窗
-def show_main_window(old_scope_ips):
-    # 取得scope id
-    selected_value = str_scope_ip.get()
-
-    # 新增scope id
-    if selected_value and selected_value not in old_scope_ips:
-        config = configparser.ConfigParser()
-        config.optionxform = str
-        config.read(os.path.join(os.path.dirname(__file__), 'InitConfig_setup_new.ini'), encoding='utf-8',)
-        config.set('Scope_IPs', f'IP_{len(old_scope_ips)-1}', selected_value)
-
-        # 寫回ini
-        with open(os.path.join(os.path.dirname(__file__), 'InitConfig_setup_new.ini'), 'w') as configfile:
-            config.write(configfile)
-        
+def show_main_window(settings, scope_ip):
     # 關閉第一個視窗
     id_window.destroy()
     
     # 創建主視窗
-    main_window(scope_ip= selected_value)
+    main_window(scope_ip= scope_ip, settings= settings)
     
 
 # =====================================================================================================================================================
-def main_window(scope_ip):
+def main_window(scope_ip, settings):
 
     def close_window():
         if messagebox.askyesno('Message', 'Exit?'):
@@ -191,7 +176,7 @@ def main_window(scope_ip):
 
 
     # 整個程式只讀取一次 INI
-    settings = Settings(f"{os.path.join(os.path.dirname(__file__), 'InitConfig_setup_new.ini')}")
+    # settings = Settings(f"{os.path.join(os.path.dirname(__file__), 'InitConfig_setup.ini')}")
     try:
         mxr = MXR(scope_ip= scope_ip)
     except ConnectionError as e:
@@ -524,21 +509,6 @@ def main_window(scope_ip):
             style, "Blue.TCheckbutton", C['light_blue'], "Blue"
 )        
 
-        # # -------------------------
-        # # 設定按鈕大小, 初始按鈕尺寸以 dpi_scale 調整（width/height 為字元/行數）
-        # def set_button_size(base_btn_w, base_btn_h):
-        #     btn_w = max(4, int(round(base_btn_w * res_scale)))
-        #     btn_h = max(1, int(round(base_btn_h * res_scale)))
-
-        #     return btn_w, btn_h
-        
-        # def set_entry_width(base_entry_width):
-        #     entry_w = max(10, int(round(base_entry_width * res_scale)))
-        #     return entry_w
-        
-        # entry_width_scale_area= set_entry_width(base_entry_width= 20)
-        # button_width_scale_area, button_height_scale_area= set_button_size(base_btn_w= 20, base_btn_h= 1)
-
         # =============================================================================================================================================================================
 
         # initial window size (occupy a ratio of monitor)
@@ -684,15 +654,26 @@ def main_window(scope_ip):
 
 # 選擇 Scope IP ============================================================================================================================================
 
-config_initial = configparser.ConfigParser()
-config_initial.optionxform = str
-config_initial.read(os.path.join(os.path.dirname(__file__), 'InitConfig_setup_new.ini'), encoding='UTF-8',)
+settings = Settings(f"{os.path.join(os.path.dirname(__file__), 'InitConfig_setup.ini')}")
 
-scope_ips= []
-for i in range(len(config_initial['Scope_IPs'])):
-    scope_ips.append(config_initial['Scope_IPs'][f'IP_{i}'])
-scope_ips.append('')
+def on_scope_ip_ok():
+    selected_ip = str_scope_ip.get().strip()
 
+    if not selected_ip:
+        return  # 或顯示「請輸入或選擇 IP」的提示
+
+    # 只有新 IP 才會新增並寫入 INI
+    settings.add_scope_ip_value(selected_ip)
+
+    # 更新下拉選項
+    combobox_scope_ip["values"] = settings.scope_ips
+
+    # 用目前選取或輸入的 IP 連線並開啟另一個 GUI
+    show_main_window(
+        settings= settings, 
+        # old_scope_ips=settings.scope_ips,
+        scope_ip=selected_ip,
+    )
 # Enable DPI awareness on Windows BEFORE creating Tk
 dpi_awared = enable_dpi_awareness_windows()
 print("enable_dpi_awareness_windows ->", dpi_awared)
@@ -707,12 +688,14 @@ label_scope_ip = tk.Label(id_window, text= 'Enter Scope IP', background= '#07556
 str_scope_ip = tk.StringVar()
 combobox_scope_ip = ttk.Combobox(id_window, 
                            foreground= '#002329', 
-                           textvariable= str_scope_ip, values= scope_ips)
+                           textvariable= str_scope_ip)
 button_scope_ip = tk.Button(id_window, text= 'OK', width= 10, height= 1, 
                        background= '#8CC6CF', 
                        fg= '#002329', 
                        font= ('Candara', 12, 'bold'), 
-                       command= lambda: show_main_window(old_scope_ips= scope_ips), )
+                       command= on_scope_ip_ok, 
+                    #    command= lambda: show_main_window(old_scope_ips= scope_ips),
+                       )
 
 label_note = tk.Label(id_window, text= '★★★ 確認電腦IP與Scope在同一網域 ★★★', 
                 background= '#075568', fg= '#FFF6A5', font= ('Candara', 14, 'bold'),)
@@ -721,5 +704,7 @@ label_scope_ip.pack(padx= 5, pady= 5)
 combobox_scope_ip.pack(padx= 5, pady= 5)
 button_scope_ip.pack(padx= 5, pady= 5)
 label_note.pack(padx= 5, pady= 5)
+
+settings.setup_scope_ip_combobox(combobox_scope_ip, str_scope_ip)
 
 id_window.mainloop()
